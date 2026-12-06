@@ -17,6 +17,7 @@
 <meta property="og:url" content="https://simohammed2024.github.io/miss-glamour/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#5b2a4a">
+<script>/* thème selon l'heure : blanc de 7h à 19h, noir le soir */(function(){try{var x=new Date().getHours();document.documentElement.setAttribute('data-theme',x>=7&&x<19?'light':'dark')}catch(e){}})();</script>
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
@@ -517,7 +518,7 @@ addPair:"Ajoutez une 2ᵉ paire et économisez 20 % sur la moins chère.",pairOk
 less:"Retirer un",more:"Ajouter un",remove:"Retirer",subtotal:"Sous-total",discount:"Remise 2ᵉ paire −20 %",shipping:"Livraison",free:"Gratuite",total:"Total",
 order:"Commander · paiement à la livraison",finish:"Finaliser ma commande",toPay:"Total à payer à la livraison :",
 fName:"Nom complet",fTel:"Téléphone",fCity:"Ville",fPick:"Choisir",fArea:"Quartier",fAddr:"Adresse de livraison",confirm:"Confirmer la commande",cancel:"Annuler",
-telErr:"Entrez un numéro marocain valide, par exemple 06 12 34 56 78.",
+telErr:"Entrez un numéro marocain valide, par exemple 06 12 34 56 78.",privacy:"Vos informations servent uniquement à livrer et suivre votre commande.",
 thanks:n=>"Merci "+n+" !",orderNo:"Commande n°",
 thanksText:"Votre commande est enregistrée. Nous vous contactons pour confirmer avant l'expédition. Livraison sous 24 à 72 h, paiement à la réception.",
 thanksWa:"Envoyez aussi votre commande sur WhatsApp pour une confirmation plus rapide :",sendWa:"Envoyer sur WhatsApp",back:"Retour à la boutique",
@@ -553,7 +554,7 @@ addPair:"أضيفي زوجاً ثانياً ووفري 20٪ على الأرخص.
 less:"إنقاص",more:"زيادة",remove:"حذف",subtotal:"المجموع الفرعي",discount:"تخفيض الزوج الثاني 20٪",shipping:"التوصيل",free:"مجاني",total:"المجموع",
 order:"اطلبي · الدفع عند الاستلام",finish:"إتمام الطلب",toPay:"المبلغ المطلوب عند الاستلام:",
 fName:"الاسم الكامل",fTel:"الهاتف",fCity:"المدينة",fPick:"اختاري",fArea:"الحي",fAddr:"عنوان التوصيل",confirm:"تأكيد الطلب",cancel:"إلغاء",
-telErr:"أدخلي رقماً مغربياً صحيحاً، مثل 06 12 34 56 78.",
+telErr:"أدخلي رقماً مغربياً صحيحاً، مثل 06 12 34 56 78.",privacy:"تُستعمل معلوماتك فقط لتوصيل طلبك وتتبعه.",
 thanks:n=>"شكراً "+n+"!",orderNo:"رقم الطلب",
 thanksText:"تم تسجيل طلبك. سنتصل بك للتأكيد قبل الإرسال. التوصيل خلال 24 إلى 72 ساعة، والدفع عند الاستلام.",
 thanksWa:"أرسلي طلبك أيضاً عبر واتساب لتأكيد أسرع:",sendWa:"إرسال عبر واتساب",back:"العودة إلى المتجر",
@@ -787,6 +788,7 @@ function checkout(){
    <label>${t('fCity')}<select id="o_city" required><option value="">${t('fPick')}</option>${CITIES.map(([fr,ar])=>`<option value="${fr}">${lang==='ar'?ar:fr}</option>`).join('')}</select></label>
    <label>${t('fArea')}<input id="o_area"></label>
    <label class="span">${t('fAddr')}<textarea id="o_addr" rows="2" required></textarea></label>
+   <p class="demo-note span" style="margin:0">${t('privacy')}</p>
    <p class="err span" id="o_err" hidden></p>
    <div class="span" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" style="flex:1 1 200px">${t('confirm')}</button><button class="btn ghost" type="button" data-close style="flex:1 1 140px">${t('cancel')}</button></div>
   </form>`);
