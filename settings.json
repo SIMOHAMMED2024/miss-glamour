@@ -7,5 +7,50 @@
  "instagram": "shop_glamour_2024",
  "company": "",
  "ice": "",
- "sheetUrl": ""
+ "sheetUrl": "",
+ "home": {},
+ "promoCodes": [],
+ "stores": [
+  {
+   "city": {
+    "fr": "Rabat",
+    "ar": "الرباط"
+   },
+   "status": "open",
+   "address": "Mall Ait Baha, Avenue Hassan II",
+   "hours": "",
+   "map": "https://www.google.com/maps/search/?api=1&query=Mall%20Ait%20Baha%2C%20Avenue%20Hassan%20II%2C%20Rabat"
+  },
+  {
+   "city": {
+    "fr": "Salé",
+    "ar": "سلا"
+   },
+   "status": "open",
+   "address": "Avenue Moulay Rachid, Hay Al Amal",
+   "hours": "",
+   "map": "https://www.google.com/maps/search/?api=1&query=Avenue%20Moulay%20Rachid%2C%20Hay%20Al%20Amal%2C%20Sal%C3%A9"
+  },
+  {
+   "city": {
+    "fr": "Casablanca",
+    "ar": "الدار البيضاء"
+   },
+   "status": "soon"
+  },
+  {
+   "city": {
+    "fr": "Marrakech",
+    "ar": "مراكش"
+   },
+   "status": "soon"
+  },
+  {
+   "city": {
+    "fr": "Tanger",
+    "ar": "طنجة"
+   },
+   "status": "soon"
+  }
+ ]
 }
