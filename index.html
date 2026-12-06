@@ -7,6 +7,19 @@
 <title>Miss Glamour</title>
 <meta name="description" content="Miss Glamour : chaussures pour femme – escarpins, bottines, baskets, sandales. Livraison gratuite partout au Maroc, paiement à la livraison.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Miss Glamour">
+<meta property="og:title" content="Miss Glamour · Chaussures pour femme">
+<meta property="og:description" content="Escarpins, bottines, baskets, sandales. Livraison gratuite partout au Maroc, paiement à la livraison.">
+<meta property="og:image" content="https://simohammed2024.github.io/miss-glamour/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://simohammed2024.github.io/miss-glamour/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5b2a4a">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&family=Tajawal:wght@400;500;700&family=Amiri:wght@400;700&display=swap">
@@ -259,6 +272,25 @@ html[dir="rtl"] .offer .big{border-left:0;border-right:1px solid color-mix(in sr
 .btn.wa-btn:hover{background:transparent;color:#1f9d55}
 .err{color:#c0392b;font-size:13px}
 .modal>.scrim{z-index:0}
+/* galerie produit */
+.gal{min-width:0}
+.gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:var(--r);scrollbar-width:none}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-track>.img{flex:0 0 100%;scroll-snap-align:start;position:relative;overflow:hidden}
+.gal-thumbs{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.gal-thumb{width:52px;height:64px;padding:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--surface)}
+.gal-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-thumb[aria-current="true"]{border-color:var(--ink);outline:1px solid var(--ink)}
+.card .more-ph{position:absolute;bottom:10px;inset-inline-end:10px;background:var(--bg);color:var(--ink);font-size:11px;padding:3px 7px;border-radius:2px;z-index:2}
+/* pointures */
+.size:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.size-guide summary{cursor:pointer;font-size:13px;color:var(--accent);text-decoration:underline;list-style:none;display:inline}
+.size-table{border-collapse:collapse;margin-top:8px;font-size:13px;font-variant-numeric:tabular-nums;width:100%}
+.size-table th,.size-table td{border:1px solid var(--line);padding:5px 8px;text-align:center}
+.size-table th{background:var(--surface);font-weight:500}
+.tbl-wrap{overflow-x:auto;max-width:100%}
+.tag.out{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .modal>.modal-box{z-index:1}
 </style>
 </head>
@@ -337,10 +369,10 @@ html[dir="rtl"] .offer .big{border-left:0;border-right:1px solid color-mix(in sr
     <section id="categories">
       <div class="sec-head"><div><div class="eyebrow" data-i18n="catEyebrow">Acheter par catégorie</div><h2 data-i18n="catTitle">Trouvez votre style</h2></div></div>
       <div class="cats">
-        <button class="cat" data-filter="Escarpins" data-photo="photo-1581101767113-1677fc2beaa8"><div class="art" data-art="escarpin" data-color="#1d1a1e"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Escarpins">Escarpins</span><span data-i18n="c1s">Talons 5 à 9 cm</span></h3></button>
+        <button class="cat" data-filter="Escarpins" data-photo="photo-1535043934128-cf0b28d52f95"><div class="art" data-art="escarpin" data-color="#1d1a1e"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Escarpins">Escarpins</span><span data-i18n="c1s">Talons 5 à 9 cm</span></h3></button>
         <button class="cat" data-filter="Bottines" data-photo="photo-1605733513549-de9b150bd70d"><div class="art" data-art="bottine" data-color="#6b4a3a"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Bottines">Bottines</span><span data-i18n="c2s">Daim &amp; cuir synthétique</span></h3></button>
         <button class="cat" data-filter="Baskets" data-photo="photo-1544441892-794166f1e3be"><div class="art" data-art="basket" data-color="#f2f0ee"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Baskets">Baskets</span><span data-i18n="c3s">Confort au quotidien</span></h3></button>
-        <button class="cat" data-filter="Mocassins" data-photo="photo-1616406432452-07bc5938759d"><div class="art" data-art="mocassin" data-color="#7a2d32"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Mocassins">Mocassins</span><span data-i18n="c4s">Semelle souple</span></h3></button>
+        <button class="cat" data-filter="Mocassins" data-photo="photo-1676121270762-47c8d3a7b9d5"><div class="art" data-art="mocassin" data-color="#7a2d32"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Mocassins">Mocassins</span><span data-i18n="c4s">Semelle souple</span></h3></button>
       </div>
     </section>
 
@@ -368,6 +400,7 @@ html[dir="rtl"] .offer .big{border-left:0;border-right:1px solid color-mix(in sr
         <details><summary data-i18n="q1">Combien coûte la livraison ?</summary><p data-i18n="a1">La livraison est gratuite partout au Maroc. Comptez 24 à 72 h selon votre ville.</p></details>
         <details><summary data-i18n="q2">Comment je paie ?</summary><p data-i18n="a2">En espèces, au livreur, à la réception de votre colis. Aucun paiement en ligne.</p></details>
         <details><summary data-i18n="q3">Et si la pointure ne va pas ?</summary><p data-i18n="a3">Vous pouvez échanger sous 7 jours. Écrivez-nous sur WhatsApp et nous organisons l'échange.</p></details>
+        <details><summary data-i18n="q5">Quelle pointure choisir ?</summary><p data-i18n="a5">Mesurez votre pied debout, en fin de journée, du talon au bout du plus grand orteil. Entre deux pointures, prenez la plus grande.</p><div class="tbl-wrap size-tbl"></div></details>
         <details><summary data-i18n="q4">Comment ma commande est confirmée ?</summary><p data-i18n="a4">Après votre commande, nous vous contactons par téléphone ou WhatsApp pour confirmer avant l'expédition.</p></details>
       </div>
     </section>
@@ -415,6 +448,7 @@ html[dir="rtl"] .offer .big{border-left:0;border-right:1px solid color-mix(in sr
       <li><a href="#faq" data-i18n="q1">Combien coûte la livraison ?</a></li>
       <li><a href="#faq" data-i18n="q3">Et si la pointure ne va pas ?</a></li>
       <li><a href="#faq" data-i18n="q2">Comment je paie ?</a></li>
+      <li><a href="#faq" data-i18n="sizeGuide">Guide des pointures</a></li>
     </ul></div>
     <div><h5 data-i18n="footStore">Nous contacter</h5><ul id="contactList"></ul></div>
   </div>
@@ -438,9 +472,11 @@ html[dir="rtl"] .offer .big{border-left:0;border-right:1px solid color-mix(in sr
    RÉGLAGES DE LA BOUTIQUE — à compléter (c'est la seule partie à modifier)
    ================================================================ */
 const CONFIG={
-  whatsapp:"",        // numéro WhatsApp, chiffres seulement, avec 212 : ex. "212612345678"
-  phone:"",           // numéro affiché : ex. "06 12 34 56 78"
+  whatsapp:"212661540034", // numéro WhatsApp, chiffres seulement, avec 212
+  phone:"06 61 54 00 34",    // numéro affiché
   sheetUrl:"",        // adresse de l'Apps Script Google Sheet (commence par https://script.google.com/...)
+  metaPixel:"",       // identifiant du pixel Meta (Facebook/Instagram), chiffres seulement
+  gaId:"",            // identifiant Google Analytics, ex. "G-XXXXXXX"
   address:"",         // ex. "12 rue ..., Agdal"
   city:"",            // ex. "Rabat"
   hours:"10h30 – 20h00",
@@ -466,6 +502,7 @@ faqEyebrow:"Questions fréquentes",faqTitle:"Comment ça marche ?",
 q1:"Combien coûte la livraison ?",a1:"La livraison est gratuite partout au Maroc. Comptez 24 à 72 h selon votre ville.",
 q2:"Comment je paie ?",a2:"En espèces, au livreur, à la réception de votre colis. Aucun paiement en ligne.",
 q3:"Et si la pointure ne va pas ?",a3:"Vous pouvez échanger sous 7 jours. Écrivez-nous sur WhatsApp et nous organisons l'échange.",
+q5:"Quelle pointure choisir ?",a5:"Mesurez votre pied debout, en fin de journée, du talon au bout du plus grand orteil. Entre deux pointures, prenez la plus grande.",sizeGuide:"Guide des pointures",footLen:"Longueur du pied",euSize:"Pointure",soldOut:"Épuisé",askWa:"Demander sur WhatsApp",askMsg:"Bonjour Miss Glamour, je suis intéressée par ce modèle :",photos:"photos",
 q4:"Comment ma commande est confirmée ?",a4:"Après votre commande, nous vous contactons par téléphone ou WhatsApp pour confirmer avant l'expédition.",
 aboutEyebrow:"Notre maison",aboutTitle:"Pourquoi Miss Glamour ?",aboutText:"Miss Glamour est une boutique marocaine spécialisée dans la chaussure pour femme. Nous choisissons chaque modèle pour son confort et sa finition, du 36 au 41, et nous livrons dans toutes les villes du Royaume.",
 f1:"frais de livraison",f2:"délai de livraison",f3:"pour échanger",
@@ -501,6 +538,7 @@ faqEyebrow:"أسئلة متكررة",faqTitle:"كيف يتم الطلب؟",
 q1:"كم ثمن التوصيل؟",a1:"التوصيل مجاني لجميع مدن المغرب، من 24 إلى 72 ساعة حسب مدينتك.",
 q2:"كيف أدفع؟",a2:"نقداً لعامل التوصيل عند استلام الطلب. لا يوجد دفع عبر الإنترنت.",
 q3:"وإذا لم يناسبني المقاس؟",a3:"يمكنك الاستبدال خلال 7 أيام. راسلينا على واتساب ونرتب الاستبدال.",
+q5:"أي مقاس أختار؟",a5:"قيسي قدمك وأنت واقفة في آخر النهار، من الكعب إلى طرف أطول إصبع. إذا كنت بين مقاسين، اختاري الأكبر.",sizeGuide:"دليل المقاسات",footLen:"طول القدم",euSize:"المقاس",soldOut:"نفد",askWa:"اسألي عبر واتساب",askMsg:"السلام عليكم Miss Glamour، أنا مهتمة بهذا الموديل:",photos:"صور",
 q4:"كيف يتم تأكيد طلبي؟",a4:"بعد الطلب، نتصل بك هاتفياً أو عبر واتساب للتأكيد قبل الإرسال.",
 aboutEyebrow:"من نحن",aboutTitle:"لماذا Miss Glamour؟",aboutText:"Miss Glamour متجر مغربي متخصص في الأحذية النسائية. نختار كل موديل لراحته وجودة تشطيبه، من المقاس 36 إلى 41، ونوصل إلى جميع مدن المملكة.",
 f1:"مصاريف التوصيل",f2:"مدة التوصيل",f3:"للاستبدال",
@@ -565,13 +603,19 @@ let P=[
  {id:5,img:"photo-1770757685173-94df47a52b68",n:{fr:"Sandales à talon brides fines beige",ar:"صندل بكعب وأشرطة رفيعة بلون بيج"},cat:"chaussures",sub:"Sandales",art:"sandale",c:"#d8b8a6",bg:"#f3ece6",p:279,col:["#d8b8a6","#1d1a1e"]},
  {id:6,img:"photo-1573100925118-870b8efc799d",n:{fr:"Escarpins vernis rose talon aiguille",ar:"حذاء بكعب رفيع لامع بلون وردي"},cat:"chaussures",sub:"Escarpins",art:"escarpin",c:"#d99aa6",bg:"#f6ebee",p:369,tag:"Nouveau",col:["#d99aa6","#f7f5f3"]},
  {id:7,img:"photo-1605733160314-4fc7dac4bb16",n:{fr:"Bottines marron zippées à clous",ar:"بوت قصير بني بسحاب ومسامير"},cat:"chaussures",sub:"Bottines",art:"bottine",c:"#8a5a3c",bg:"#f1e8e1",p:449,tag:"Best-seller",col:["#8a5a3c"]},
- {id:8,img:"photo-1591884807537-0bce39888fe0",n:{fr:"Escarpins bout ouvert cuir marron",ar:"حذاء بكعب مفتوح من الأمام بني"},cat:"chaussures",sub:"Escarpins",art:"escarpin",c:"#8a5a3c",bg:"#f2e9e0",p:339,old:399,tag:"Promo",col:["#8a5a3c","#1d1a1e"]},
- {id:9,img:"photo-1554062097-69c634085c6d",n:{fr:"Sandales marron à talon carré",ar:"صندل بني بكعب مربع"},cat:"chaussures",sub:"Sandales",art:"sandale",c:"#8a5a3c",bg:"#f3ece6",p:259,col:["#8a5a3c","#1d1a1e"]},
- {id:10,img:"photo-1581101767113-1677fc2beaa8",n:{fr:"Escarpins blancs bout ouvert",ar:"حذاء بكعب أبيض مفتوح من الأمام"},cat:"chaussures",sub:"Escarpins",art:"escarpin",c:"#f7f5f3",bg:"#efe9e6",p:359,col:["#f7f5f3","#c0c0c0"]},
- {id:11,img:"photo-1616406432452-07bc5938759d",n:{fr:"Mocassins cuir marron classiques",ar:"موكاسان كلاسيكي من الجلد البني"},cat:"chaussures",sub:"Mocassins",art:"mocassin",c:"#7a4a2c",bg:"#f2e6e4",p:299,col:["#7a4a2c"]},
+ {id:8,img:"photo-1590099033615-be195f8d575c",n:{fr:"Sandales à talon nude avec nœud",ar:"صندل بكعب بلون نود مع فيونكة"},cat:"chaussures",sub:"Sandales",art:"sandale",c:"#d8b8a6",bg:"#f3ece6",p:329,old:389,tag:"Promo",col:["#d8b8a6"]},
+ {id:9,img:"photo-1554062097-69c634085c6d",n:{fr:"Mules sabots à talon bois",ar:"ميول بكعب خشبي"},cat:"chaussures",sub:"Mules",art:"sandale",c:"#8a5a3c",bg:"#f3ece6",p:259,col:["#8a5a3c","#1d1a1e"]},
+ {id:10,img:"photo-1535043934128-cf0b28d52f95",n:{fr:"Escarpins beige texturés",ar:"حذاء بكعب بيج"},cat:"chaussures",sub:"Escarpins",art:"escarpin",c:"#f7f5f3",bg:"#efe9e6",p:359,col:["#f7f5f3","#c0c0c0"]},
+ {id:11,img:"photo-1613662632164-7f2b081a5b46",n:{fr:"Mules plates à brides croisées camel",ar:"ميول مسطحة بأشرطة متقاطعة بلون الكاميل"},cat:"chaussures",sub:"Mules",art:"sandale",c:"#c47a3c",bg:"#f2e6e4",p:219,tag:"Nouveau",col:["#c47a3c","#1d1a1e"]},
  {id:12,img:"photo-1605733513549-de9b150bd70d",n:{fr:"Bottines noires bout rond",ar:"بوت قصير أسود بمقدمة دائرية"},cat:"chaussures",sub:"Bottines",art:"bottine",c:"#2a2528",bg:"#e9e3e6",p:449,col:["#2a2528","#6b4a3a"]}
 ];
 const SIZES=[36,37,38,39,40,41];
+const FOOT_CM={35:"22,5",36:"23",37:"23,5",38:"24,5",39:"25",40:"25,5",41:"26,5",42:"27"};
+const sizeTable=()=>`<table class="size-table"><tr><th>${t('euSize')}</th>${Object.keys(FOOT_CM).map(k=>`<td>${k}</td>`).join('')}</tr><tr><th>${t('footLen')}</th>${Object.values(FOOT_CM).map(v=>`<td>${v} cm</td>`).join('')}</tr></table>`;
+const sizesOf=p=>p.sizes&&p.sizes.length?p.sizes:SIZES;
+const isOut=(p,s)=>(p.soldOut||[]).map(Number).includes(Number(s));
+const allOut=p=>p.cat==='chaussures'&&sizesOf(p).every(s=>isOut(p,s));
+const photosOf=p=>[p.img,...(p.imgs||[])].filter(Boolean);
 const FILTERS=[["all","all"],["Escarpins","Escarpins"],["Bottines","Bottines"],["Baskets","Baskets"],["Mocassins","Mocassins"],["Sandales","Sandales"],["Mules","Mules"],["Ballerines","Ballerines"],["promo","promos"]];
 const CITIES=[["Casablanca","الدار البيضاء"],["Rabat","الرباط"],["Salé","سلا"],["Témara","تمارة"],["Kénitra","القنيطرة"],["Marrakech","مراكش"],["Fès","فاس"],["Meknès","مكناس"],["Tanger","طنجة"],["Tétouan","تطوان"],["Agadir","أكادير"],["Oujda","وجدة"],["El Jadida","الجديدة"],["Béni Mellal","بني ملال"],["Safi","آسفي"],["Autre","أخرى"]];
 let filter="all",query="";
@@ -589,6 +633,7 @@ function applyLang(){
   document.getElementById('lang').textContent=t('langBtn');document.getElementById('langMobile').textContent=t('langBtn');
   pt.textContent=t(PROMOS[pi]);
   renderChips();render();updateCart();renderContact();
+  document.querySelectorAll('.size-tbl').forEach(el=>el.innerHTML=sizeTable());
 }
 function toggleLang(e){if(e)e.preventDefault();lang=lang==='ar'?'fr':'ar';try{localStorage.setItem('mg_lang',lang)}catch(err){}applyLang();document.getElementById('mobileNav').hidden=true}
 document.getElementById('lang').onclick=toggleLang;document.getElementById('langMobile').onclick=toggleLang;
@@ -612,7 +657,7 @@ function render(){
    <article class="card">
      <div class="img" style="background:${bgOf(p)}">
        ${pic(p.img,700)}
-       ${p.tag?`<span class="tag ${p.old?'sale':''}">${p.old?'−'+Math.round((1-p.p/p.old)*100)+' %':t(p.tag)}</span>`:''}
+       ${allOut(p)?`<span class="tag out">${t('soldOut')}</span>`:p.tag?`<span class="tag ${p.old?'sale':''}">${p.old?'−'+Math.round((1-p.p/p.old)*100)+' %':t(p.tag)}</span>`:''}${photosOf(p).length>1?`<span class="more-ph">${photosOf(p).length} ${t('photos')}</span>`:''}
        ${artOf(p)}
        <div class="quick"><button class="btn" data-view="${p.id}">${t('choose')}</button></div>
      </div>
@@ -631,30 +676,36 @@ document.getElementById('burger').onclick=()=>{const m=document.getElementById('
 /* ---------- fenêtres ---------- */
 const modal=document.getElementById('modal'),box=document.getElementById('modalBox');
 function openModal(html){box.innerHTML=html;modal.hidden=false}
-function closeModal(){modal.hidden=true}
+function closeModal(){modal.hidden=true;try{if(location.search.includes('p='))history.replaceState(null,'',location.pathname)}catch(e){}}
 modal.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeCart()}});
 function openProduct(id){
   const p=P.find(x=>x.id===id);const shoe=p.cat==='chaussures';let size=null;
-  openModal(`<div class="pdp"><div class="img" style="background:${bgOf(p)};position:relative;overflow:hidden">${pic(p.img,900)}${artOf(p)}</div>
+  const ph=photosOf(p),out=allOut(p);track('view',p);
+  openModal(`<div class="pdp"><div class="gal"><div class="gal-track" id="galTrack">${(ph.length?ph:['']).map(im=>`<div class="img" style="background:${bgOf(p)}">${pic(im,900)}${artOf(p)}</div>`).join('')}</div>${ph.length>1?`<div class="gal-thumbs">${ph.map((im,i)=>`<button class="gal-thumb" data-i="${i}" aria-current="${i===0}" aria-label="Photo ${i+1}"><img src="${SRC(im,160)}" alt=""></button>`).join('')}</div>`:''}</div>
    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
     <div class="eyebrow">${t(p.sub)}</div><h3 style="font-size:26px">${esc(nm(p))}</h3>
     <div class="price" style="font-size:18px">${dh(p.p)} ${p.old?`<s>${dh(p.old)}</s>`:''}</div>
-    ${shoe?`<div><div class="eyebrow" style="margin-bottom:6px">${t('size')}</div><div class="sizes" id="sizes">${(p.sizes&&p.sizes.length?p.sizes:SIZES).map(s=>`<button class="size" data-s="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>`:''}
-    <button class="btn full" id="addBtn">${t('addCart')}</button>
+    ${shoe?`<div><div class="eyebrow" style="margin-bottom:6px">${t('size')}</div><div class="sizes" id="sizes">${sizesOf(p).map(s=>`<button class="size" data-s="${s}" aria-pressed="false" ${isOut(p,s)?'disabled':''}>${s}</button>`).join('')}</div><details class="size-guide" style="margin-top:8px"><summary>${t('sizeGuide')}</summary><div class="tbl-wrap">${sizeTable()}</div></details></div>`:''}
+    <button class="btn full" id="addBtn" ${out?'disabled':''}>${out?t('soldOut'):t('addCart')}</button>
+    ${CONFIG.whatsapp?`<a class="btn wa-btn full" href="${waLink(t('askMsg')+' '+p.n.fr+' – '+dhFr(p.p)+'\n'+productUrl(p))}" target="_blank" rel="noopener">${t('askWa')}</a>`:''}
     <p class="demo-note" style="margin:0">${t('pdpNote')}${shoe?t('pdpShoe'):''}</p>
     <button class="btn ghost full" data-close>${t('keepShop')}</button>
    </div></div>`);
+  const tr=document.getElementById('galTrack'),thumbs=box.querySelectorAll('.gal-thumb');
+  thumbs.forEach(b=>b.onclick=()=>{tr.children[+b.dataset.i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})});
+  if(thumbs.length)tr.addEventListener('scroll',()=>{const i=Math.round(Math.abs(tr.scrollLeft)/tr.clientWidth);thumbs.forEach((b,j)=>b.setAttribute('aria-current',j===i))},{passive:true});
+  try{history.replaceState(null,'','?p='+p.id)}catch(e){}
   const sz=document.getElementById('sizes');
-  if(sz)sz.onclick=e=>{const b=e.target.closest('.size');if(!b)return;size=b.dataset.s;sz.querySelectorAll('.size').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-  document.getElementById('addBtn').onclick=()=>{if(shoe&&!size){toast(t('pickSize'));return}addToCart(p,size);closeModal();openCart()};
+  if(sz)sz.onclick=e=>{const b=e.target.closest('.size');if(!b||b.disabled)return;size=b.dataset.s;sz.querySelectorAll('.size').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  document.getElementById('addBtn').onclick=()=>{if(out)return;if(shoe&&!size){toast(t('pickSize'));return}addToCart(p,size);closeModal();openCart()};
 }
 
 /* ---------- panier ---------- */
 let cart=[];
 try{cart=JSON.parse(localStorage.getItem('missglamour_cart')||'[]').filter(l=>P.some(p=>p.id===l.id))}catch(e){cart=[]}
 function save(){try{localStorage.setItem('missglamour_cart',JSON.stringify(cart))}catch(e){}}
-function addToCart(p,size){const key=p.id+'-'+(size||'u');const l=cart.find(x=>x.key===key);if(l)l.q++;else cart.push({key,id:p.id,size,q:1});save();updateCart();toast(t('added'))}
+function addToCart(p,size){const key=p.id+'-'+(size||'u');const l=cart.find(x=>x.key===key);if(l)l.q++;else cart.push({key,id:p.id,size,q:1});save();updateCart();toast(t('added'));track('add',p)}
 function totals(){
   let sub=0;const shoeUnits=[];
   cart.forEach(l=>{const p=P.find(x=>x.id===l.id);sub+=p.p*l.q;if(p.cat==='chaussures')for(let i=0;i<l.q;i++)shoeUnits.push(p.p)});
@@ -688,6 +739,36 @@ function openCart(){drawer.classList.add('on');scrim.classList.add('on')}
 function closeCart(){drawer.classList.remove('on');scrim.classList.remove('on')}
 document.getElementById('cartBtn').onclick=openCart;document.getElementById('closeCart').onclick=closeCart;scrim.onclick=closeCart;
 
+const productUrl=p=>location.origin+location.pathname+'?p='+p.id;
+/* ---------- statistiques : pixel Meta et Google Analytics (activés depuis l'admin) ---------- */
+function loadTracking(){
+  if(CONFIG.metaPixel&&!window.fbq){
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init',String(CONFIG.metaPixel).replace(/\D/g,''));fbq('track','PageView');
+  }
+  if(CONFIG.gaId&&!window.gtag){
+    const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(CONFIG.gaId);document.head.appendChild(sc);
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',CONFIG.gaId);
+  }
+}
+function track(ev,p,extra){
+  try{
+    const item=p?{item_id:String(p.id),item_name:p.n.fr,price:p.p}:null;
+    if(window.fbq){
+      if(ev==='view')fbq('track','ViewContent',{content_ids:[String(p.id)],content_name:p.n.fr,content_type:'product',value:p.p,currency:'MAD'});
+      if(ev==='add')fbq('track','AddToCart',{content_ids:[String(p.id)],content_name:p.n.fr,content_type:'product',value:p.p,currency:'MAD'});
+      if(ev==='checkout')fbq('track','InitiateCheckout',{value:extra.value,currency:'MAD',num_items:extra.count});
+      if(ev==='order')fbq('track','Purchase',{value:extra.value,currency:'MAD',num_items:extra.count});
+    }
+    if(window.gtag){
+      if(ev==='view')gtag('event','view_item',{currency:'MAD',value:p.p,items:[item]});
+      if(ev==='add')gtag('event','add_to_cart',{currency:'MAD',value:p.p,items:[item]});
+      if(ev==='checkout')gtag('event','begin_checkout',{currency:'MAD',value:extra.value});
+      if(ev==='order')gtag('event','purchase',{transaction_id:extra.id,currency:'MAD',value:extra.value});
+    }
+  }catch(e){}
+}
+
 /* ---------- envoi vers Google Sheet ---------- */
 function sendToSheet(data){
   if(!CONFIG.sheetUrl)return;
@@ -698,7 +779,7 @@ function orderId(){const d=new Date(),p=n=>String(n).padStart(2,'0');return 'MG-
 
 /* ---------- commande ---------- */
 function checkout(){
-  closeCart();const tt=totals();
+  closeCart();const tt=totals();track('checkout',null,{value:tt.total,count:tt.count});
   openModal(`<h3>${t('finish')}</h3><p class="demo-note" style="margin:0">${t('toPay')} <b style="color:var(--ink)">${dh(tt.total)}</b></p>
   <form id="orderForm" class="form-grid" novalidate>
    <label>${t('fName')}<input id="o_name" required autocomplete="name"></label>
@@ -720,7 +801,7 @@ function checkout(){
     const data={type:'commande',id,name:v('o_name'),tel,city:v('o_city'),area:v('o_area'),addr:v('o_addr'),items:lines.join(' | '),count:now.count,sub:now.sub,disc:now.disc,total:now.total,lang};
     const msg=`Bonjour Miss Glamour, voici ma commande ${id} :\n${lines.map(x=>'• '+x).join('\n')}\n${now.disc?'Remise 2e paire : −'+dhFr(now.disc)+'\n':''}Total à payer à la livraison : ${dhFr(now.total)}\n\nNom : ${data.name}\nTéléphone : ${tel}\nVille : ${data.city}${data.area?' – '+data.area:''}\nAdresse : ${data.addr}`;
     const link=waLink(msg);
-    sendToSheet(data);
+    sendToSheet(data);track('order',null,{id,value:now.total,count:now.count});
     if(link){try{window.open(link,'_blank','noopener')}catch(x){}}
     cart=[];save();updateCart();
     openModal(`<h3>${esc(t('thanks')(data.name.split(' ')[0]))}</h3><div class="order-id">${t('orderNo')} <b>${id}</b></div><p style="margin:0">${t('thanksText')}</p>
@@ -755,7 +836,9 @@ async function loadJSON(f){try{const r=await fetch(f+'?v='+Date.now(),{cache:'no
   const [prods,settings]=await Promise.all([loadJSON('products.json'),loadJSON('settings.json')]);
   if(settings&&typeof settings==='object')Object.assign(CONFIG,settings);
   if(Array.isArray(prods)&&prods.length){P=prods;cart=cart.filter(l=>P.some(p=>p.id===l.id));save()}
-  applyLang();setupWa();
+  applyLang();setupWa();loadTracking();
+  const pid=+new URLSearchParams(location.search).get('p');
+  if(pid&&P.some(p=>p.id===pid&&!p.hidden))openProduct(pid);
 })();
 })();
 </script>

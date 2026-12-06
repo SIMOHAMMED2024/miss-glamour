@@ -191,22 +191,21 @@
  },
  {
   "id": 8,
-  "img": "photo-1591884807537-0bce39888fe0",
+  "img": "photo-1590099033615-be195f8d575c",
   "n": {
-   "fr": "Escarpins bout ouvert cuir marron",
-   "ar": "حذاء بكعب مفتوح من الأمام بني"
+   "fr": "Sandales à talon nude avec nœud",
+   "ar": "صندل بكعب بلون نود مع فيونكة"
   },
   "cat": "chaussures",
-  "sub": "Escarpins",
-  "art": "escarpin",
-  "c": "#8a5a3c",
-  "bg": "#f2e9e0",
-  "p": 339,
-  "old": 399,
+  "sub": "Sandales",
+  "art": "sandale",
+  "c": "#d8b8a6",
+  "bg": "#f3ece6",
+  "p": 329,
+  "old": 389,
   "tag": "Promo",
   "col": [
-   "#8a5a3c",
-   "#1d1a1e"
+   "#d8b8a6"
   ],
   "sizes": [
    36,
@@ -221,11 +220,11 @@
   "id": 9,
   "img": "photo-1554062097-69c634085c6d",
   "n": {
-   "fr": "Sandales marron à talon carré",
-   "ar": "صندل بني بكعب مربع"
+   "fr": "Mules sabots à talon bois",
+   "ar": "ميول بكعب خشبي"
   },
   "cat": "chaussures",
-  "sub": "Sandales",
+  "sub": "Mules",
   "art": "sandale",
   "c": "#8a5a3c",
   "bg": "#f3ece6",
@@ -245,10 +244,10 @@
  },
  {
   "id": 10,
-  "img": "photo-1581101767113-1677fc2beaa8",
+  "img": "photo-1535043934128-cf0b28d52f95",
   "n": {
-   "fr": "Escarpins blancs bout ouvert",
-   "ar": "حذاء بكعب أبيض مفتوح من الأمام"
+   "fr": "Escarpins beige texturés",
+   "ar": "حذاء بكعب بيج"
   },
   "cat": "chaussures",
   "sub": "Escarpins",
@@ -271,19 +270,21 @@
  },
  {
   "id": 11,
-  "img": "photo-1616406432452-07bc5938759d",
+  "img": "photo-1613662632164-7f2b081a5b46",
   "n": {
-   "fr": "Mocassins cuir marron classiques",
-   "ar": "موكاسان كلاسيكي من الجلد البني"
+   "fr": "Mules plates à brides croisées camel",
+   "ar": "ميول مسطحة بأشرطة متقاطعة بلون الكاميل"
   },
   "cat": "chaussures",
-  "sub": "Mocassins",
-  "art": "mocassin",
-  "c": "#7a4a2c",
+  "sub": "Mules",
+  "art": "sandale",
+  "c": "#c47a3c",
   "bg": "#f2e6e4",
-  "p": 299,
+  "p": 219,
+  "tag": "Nouveau",
   "col": [
-   "#7a4a2c"
+   "#c47a3c",
+   "#1d1a1e"
   ],
   "sizes": [
    36,
