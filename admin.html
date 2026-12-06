@@ -297,7 +297,7 @@ function openEdit(id){
     <div style="display:flex;flex-direction:column;gap:10px">
       <div class="photo-box" id="photoBox">${imgSrc(p)?`<img src="${esc(imgSrc(p))}" alt="">`:'Aucune photo'}</div>
       <label class="btn ghost" style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--accent);cursor:pointer"><span id="photoLbl">${p.img?'Changer la photo principale':'+ Ajouter la photo principale'}</span><input type="file" id="e_photo" accept="image/*" hidden></label>
-      <div id="photoOk" class="msg ok" hidden style="margin:0">✓ Photo ajoutée. Remplissez le nom et le prix, puis cliquez sur « Enregistrer ».</div>
+      <div id="photoOk" class="msg ok" hidden style="margin:0">✓ Photo ajoutée. Remplissez le nom et le prix, puis cliquez sur « Enregistrer et publier » en bas.</div>
       <p class="muted" style="margin:0">Photo verticale de préférence, fond clair. Elle est réduite automatiquement.</p>
       <div style="margin-top:6px"><div class="muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:500;margin-bottom:6px">Autres photos (jusqu'à 4)</div>
         <div class="extras" id="extras"></div>
@@ -326,7 +326,7 @@ function openEdit(id){
       <label class="check"><input type="checkbox" id="e_hidden" ${p.hidden?'checked':''}> Masquer ce produit sur le site (rupture de stock)</label>
       <div id="editErr"></div>
       <div class="row savebar" style="justify-content:space-between">
-        <button class="btn" type="submit">Enregistrer</button>
+        <button class="btn" type="submit">Enregistrer et publier</button>
         ${isNew?'':'<button class="btn danger" type="button" id="delBtn">Supprimer ce produit</button>'}
       </div>
     </form>
@@ -385,8 +385,7 @@ function openEdit(id){
     if(!p.colors.length)delete p.colors;
     if(editing.newImg){const path=`images/produit-${p.id}-${Date.now().toString(36)}.jpg`;pendingImgs[path]=editing.newImg;p.img=path;delete p.art;p.bg='#f3ecee'}
     if(editing.isNew)products.unshift(p);else products=products.map(x=>x.id===p.id?p:x);
-    setDirty(true);closeEdit();
-    $('pubMsg').innerHTML='<div class="msg info">Modèle enregistré. Cliquez sur « Publier sur le site » pour l\'envoyer en ligne (vous pouvez d\'abord modifier d\'autres modèles).</div>';
+    setDirty(true);closeEdit();window.scrollTo(0,0);publish();
   };
 }
 new MutationObserver(()=>{const e=$('editErr');if(e&&e.textContent.trim())e.scrollIntoView({behavior:'smooth',block:'center'})}).observe(document.body,{childList:true,subtree:true});
@@ -455,7 +454,7 @@ function sitemap(){const d=new Date().toISOString().slice(0,10);
 async function writeNew(path,b64,msg){if(!sha[path]){try{const f=await gh(path);if(f)sha[path]=f.sha}catch(e){}}return writeFile(path,b64,msg)}
 
 /* ----- publication ----- */
-$('publish').onclick=async()=>{
+async function publish(){
   const b=$('publish');b.disabled=true;
   if(settings.whatsapp)settings.whatsapp=settings.whatsapp.replace(/\D/g,'').replace(/^0/,'212');
   const codes=settings.promoCodes.map(c=>c.code).filter(Boolean);
@@ -474,13 +473,14 @@ $('publish').onclick=async()=>{
     await writeNew('sitemap.xml',b64enc(sitemap()),'Plan du site');
     if(settings.gscFile&&!sha[settings.gscFile])await writeNew(settings.gscFile,b64enc('google-site-verification: '+settings.gscFile),'Validation Google');
     pendingImgs={};setDirty(false);renderList();
-    $('pubMsg').innerHTML='<div class="msg ok">Publié. Le site est à jour dans 1 à 2 minutes (actualisez la page du site).</div>';
+    $('pubMsg').innerHTML='<div class="msg ok">✓ Publié. Votre site sera à jour dans 1 à 2 minutes : rechargez ensuite la page du site.</div>';window.scrollTo(0,0);
   }catch(e){
     b.disabled=false;
     $('pubMsg').innerHTML=`<div class="msg err">La publication a échoué (${esc(e.message)}). Vérifiez votre connexion puis cliquez à nouveau sur « Publier sur le site ».</div>`;
     if(/409|sha/i.test(e.message)){sha={};await Promise.all([readJSON('products.json').catch(()=>{}),readJSON('settings.json').catch(()=>{})])}
   }
-};
+}
+$('publish').onclick=publish;
 })();
 </script>
 </body>
