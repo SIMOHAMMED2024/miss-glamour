@@ -1,5 +1,31 @@
 [
  {
+  "id": 13,
+  "n": {
+   "fr": "Mini Bottines Suédine Premium",
+   "ar": ""
+  },
+  "cat": "chaussures",
+  "sub": "Bottines",
+  "p": 350,
+  "sizes": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ],
+  "img": "images/produit-13-mxcar29j.jpg",
+  "imgs": [
+   "images/produit-13-mxcar29j-1.jpg",
+   "images/produit-13-mxcar29j-2.jpg"
+  ],
+  "bg": "#f3ecee",
+  "old": 450,
+  "tag": "Promo"
+ },
+ {
   "id": 1,
   "img": "photo-1596703263926-eb0762ee17e4",
   "n": {
