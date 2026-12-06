@@ -1,0 +1,323 @@
+[
+ {
+  "id": 1,
+  "img": "photo-1596703263926-eb0762ee17e4",
+  "n": {
+   "fr": "Escarpins pointus noirs talon 8 cm",
+   "ar": "حذاء بكعب أسود مدبب، كعب 8 سم"
+  },
+  "cat": "chaussures",
+  "sub": "Escarpins",
+  "art": "escarpin",
+  "c": "#1d1a1e",
+  "bg": "#efe6e8",
+  "p": 349,
+  "old": 449,
+  "tag": "Promo",
+  "col": [
+   "#1d1a1e",
+   "#c9a77e",
+   "#7a2d32"
+  ],
+  "sizes": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ]
+ },
+ {
+  "id": 2,
+  "img": "photo-1761052720710-32349209f6b4",
+  "n": {
+   "fr": "Bottines en daim camel à lacets",
+   "ar": "بوت قصير من الشامواه بلون الكاميل بأربطة"
+  },
+  "cat": "chaussures",
+  "sub": "Bottines",
+  "art": "bottine",
+  "c": "#9a6a45",
+  "bg": "#f1e8e1",
+  "p": 429,
+  "tag": "Nouveau",
+  "col": [
+   "#9a6a45",
+   "#1d1a1e"
+  ],
+  "sizes": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ]
+ },
+ {
+  "id": 3,
+  "img": "photo-1544441892-794166f1e3be",
+  "n": {
+   "fr": "Baskets blanches basses",
+   "ar": "حذاء رياضي أبيض منخفض"
+  },
+  "cat": "chaussures",
+  "sub": "Baskets",
+  "art": "basket",
+  "c": "#f7f5f3",
+  "bg": "#e9e4ea",
+  "p": 299,
+  "col": [
+   "#f7f5f3",
+   "#e8c7c4"
+  ],
+  "sizes": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ]
+ },
+ {
+  "id": 4,
+  "img": "photo-1676121270762-47c8d3a7b9d5",
+  "n": {
+   "fr": "Mocassins en daim marron à mors doré",
+   "ar": "موكاسان من الشامواه البني بإكسسوار ذهبي"
+  },
+  "cat": "chaussures",
+  "sub": "Mocassins",
+  "art": "mocassin",
+  "c": "#7a2d32",
+  "bg": "#f2e6e4",
+  "p": 319,
+  "old": 379,
+  "tag": "Promo",
+  "col": [
+   "#7a2d32",
+   "#1d1a1e",
+   "#9a6a45"
+  ],
+  "sizes": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ]
+ },
+ {
+  "id": 5,
+  "img": "photo-1770757685173-94df47a52b68",
+  "n": {
+   "fr": "Sandales à talon brides fines beige",
+   "ar": "صندل بكعب وأشرطة رفيعة بلون بيج"
+  },
+  "cat": "chaussures",
+  "sub": "Sandales",
+  "art": "sandale",
+  "c": "#d8b8a6",
+  "bg": "#f3ece6",
+  "p": 279,
+  "col": [
+   "#d8b8a6",
+   "#1d1a1e"
+  ],
+  "sizes": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ]
+ },
+ {
+  "id": 6,
+  "img": "photo-1573100925118-870b8efc799d",
+  "n": {
+   "fr": "Escarpins vernis rose talon aiguille",
+   "ar": "حذاء بكعب رفيع لامع بلون وردي"
+  },
+  "cat": "chaussures",
+  "sub": "Escarpins",
+  "art": "escarpin",
+  "c": "#d99aa6",
+  "bg": "#f6ebee",
+  "p": 369,
+  "tag": "Nouveau",
+  "col": [
+   "#d99aa6",
+   "#f7f5f3"
+  ],
+  "sizes": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ]
+ },
+ {
+  "id": 7,
+  "img": "photo-1605733160314-4fc7dac4bb16",
+  "n": {
+   "fr": "Bottines marron zippées à clous",
+   "ar": "بوت قصير بني بسحاب ومسامير"
+  },
+  "cat": "chaussures",
+  "sub": "Bottines",
+  "art": "bottine",
+  "c": "#8a5a3c",
+  "bg": "#f1e8e1",
+  "p": 449,
+  "tag": "Best-seller",
+  "col": [
+   "#8a5a3c"
+  ],
+  "sizes": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ]
+ },
+ {
+  "id": 8,
+  "img": "photo-1591884807537-0bce39888fe0",
+  "n": {
+   "fr": "Escarpins bout ouvert cuir marron",
+   "ar": "حذاء بكعب مفتوح من الأمام بني"
+  },
+  "cat": "chaussures",
+  "sub": "Escarpins",
+  "art": "escarpin",
+  "c": "#8a5a3c",
+  "bg": "#f2e9e0",
+  "p": 339,
+  "old": 399,
+  "tag": "Promo",
+  "col": [
+   "#8a5a3c",
+   "#1d1a1e"
+  ],
+  "sizes": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ]
+ },
+ {
+  "id": 9,
+  "img": "photo-1554062097-69c634085c6d",
+  "n": {
+   "fr": "Sandales marron à talon carré",
+   "ar": "صندل بني بكعب مربع"
+  },
+  "cat": "chaussures",
+  "sub": "Sandales",
+  "art": "sandale",
+  "c": "#8a5a3c",
+  "bg": "#f3ece6",
+  "p": 259,
+  "col": [
+   "#8a5a3c",
+   "#1d1a1e"
+  ],
+  "sizes": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ]
+ },
+ {
+  "id": 10,
+  "img": "photo-1581101767113-1677fc2beaa8",
+  "n": {
+   "fr": "Escarpins blancs bout ouvert",
+   "ar": "حذاء بكعب أبيض مفتوح من الأمام"
+  },
+  "cat": "chaussures",
+  "sub": "Escarpins",
+  "art": "escarpin",
+  "c": "#f7f5f3",
+  "bg": "#efe9e6",
+  "p": 359,
+  "col": [
+   "#f7f5f3",
+   "#c0c0c0"
+  ],
+  "sizes": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ]
+ },
+ {
+  "id": 11,
+  "img": "photo-1616406432452-07bc5938759d",
+  "n": {
+   "fr": "Mocassins cuir marron classiques",
+   "ar": "موكاسان كلاسيكي من الجلد البني"
+  },
+  "cat": "chaussures",
+  "sub": "Mocassins",
+  "art": "mocassin",
+  "c": "#7a4a2c",
+  "bg": "#f2e6e4",
+  "p": 299,
+  "col": [
+   "#7a4a2c"
+  ],
+  "sizes": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ]
+ },
+ {
+  "id": 12,
+  "img": "photo-1605733513549-de9b150bd70d",
+  "n": {
+   "fr": "Bottines noires bout rond",
+   "ar": "بوت قصير أسود بمقدمة دائرية"
+  },
+  "cat": "chaussures",
+  "sub": "Bottines",
+  "art": "bottine",
+  "c": "#2a2528",
+  "bg": "#e9e3e6",
+  "p": 449,
+  "col": [
+   "#2a2528",
+   "#6b4a3a"
+  ],
+  "sizes": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ]
+ }
+]
