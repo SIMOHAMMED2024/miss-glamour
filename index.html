@@ -337,6 +337,11 @@ header.top{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filt
 .logo{font-size:25px;letter-spacing:.16em;font-weight:400;text-transform:uppercase;white-space:nowrap}
 .logo small{font-size:8.5px;letter-spacing:.42em;color:var(--gold);margin-top:6px;white-space:nowrap}
 @media (max-width:900px){.logo{font-size:19px;letter-spacing:.1em}.logo small{font-size:7.5px;letter-spacing:.28em}}
+/* en-tête : logo à gauche, menu au centre, icônes à droite (téléphone : logo à gauche, menu ≡ à droite) */
+.top .wrap{grid-template-columns:auto 1fr auto}
+.top .wrap>.logo{order:-1;text-align:start}
+.top .wrap>div:first-of-type{justify-content:center}
+@media (max-width:900px){.top .wrap{grid-template-columns:1fr auto auto}.top .wrap>div:first-of-type{order:3}}
 @media (max-width:700px){.trust b{font-size:10.5px;letter-spacing:.08em}.trust span{font-size:11px}.trust div{padding:16px 8px}}
 nav.main{font-size:11px;letter-spacing:.18em;font-weight:500;gap:22px}
 @media (max-width:1200px){nav.main a[href="#faq"]{display:none}}
@@ -507,7 +512,7 @@ html[dir="rtl"] .logo{font-family:var(--display)}
 <main>
   <div class="wrap">
     <div class="hero">
-      <div class="hero-card a" data-photo="photo-1632793039179-8d97795d20c6">
+      <div class="hero-card a" data-photo="photo-1522056683100-34f2f60f0094">
         <div class="art" data-art="escarpin" data-color="#5b2a4a"></div>
         <div class="hero-copy">
           <div class="eyebrow" data-i18n="heroEyebrow">Nouvelle collection</div>
@@ -516,12 +521,12 @@ html[dir="rtl"] .logo{font-family:var(--display)}
           <a class="btn" href="#nouveautes" data-i18n="discover">Découvrir</a>
         </div>
       </div>
-      <div class="hero-card b" data-photo="photo-1610398752800-146f269dfcc8">
+      <div class="hero-card b" data-photo="images/produit-13-mxcar29j.jpg">
         <div class="art" data-art="bottine" data-color="#8a5a3c"></div>
         <div class="hero-copy">
           <div class="eyebrow" data-i18n="new">Nouveauté</div>
-          <h2 style="font-size:clamp(28px,3.4vw,40px)" data-i18n="heroB">Bottines en daim</h2>
-          <a class="btn ghost" href="#nouveautes" data-filter="Bottines" style="margin-top:14px" data-i18n="seeSel">Voir la sélection</a>
+          <h2 style="font-size:clamp(28px,3.4vw,40px)" data-i18n="heroB">Mini bottines en suédine</h2>
+          <a class="btn ghost" href="?p=13" data-open="13" data-fallback="Bottines" style="margin-top:14px" data-i18n="seeModel">Voir le modèle</a>
         </div>
       </div>
     </div>
@@ -542,10 +547,10 @@ html[dir="rtl"] .logo{font-family:var(--display)}
     <section id="categories">
       <div class="sec-head"><div><div class="eyebrow" data-i18n="catEyebrow">Acheter par catégorie</div><h2 data-i18n="catTitle">Trouvez votre style</h2></div></div>
       <div class="cats">
-        <button class="cat" data-filter="Escarpins" data-photo="photo-1535043934128-cf0b28d52f95"><div class="art" data-art="escarpin" data-color="#1d1a1e"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Escarpins">Escarpins</span><span data-i18n="c1s">Talons 5 à 9 cm</span></h3></button>
+        <button class="cat" data-filter="Escarpins" data-photo="photo-1562687848-c1664eff566d"><div class="art" data-art="escarpin" data-color="#1d1a1e"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Escarpins">Escarpins</span><span data-i18n="c1s">Talons 5 à 9 cm</span></h3></button>
         <button class="cat" data-filter="Bottines" data-photo="photo-1605733513549-de9b150bd70d"><div class="art" data-art="bottine" data-color="#6b4a3a"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Bottines">Bottines</span><span data-i18n="c2s">Daim &amp; cuir synthétique</span></h3></button>
         <button class="cat" data-filter="Baskets" data-photo="photo-1544441892-794166f1e3be"><div class="art" data-art="basket" data-color="#f2f0ee"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Baskets">Baskets</span><span data-i18n="c3s">Confort au quotidien</span></h3></button>
-        <button class="cat" data-filter="Mocassins" data-photo="photo-1676121270762-47c8d3a7b9d5"><div class="art" data-art="mocassin" data-color="#7a2d32"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Mocassins">Mocassins</span><span data-i18n="c4s">Semelle souple</span></h3></button>
+        <button class="cat" data-filter="Mocassins" data-photo="photo-1678784973559-43fb10550343"><div class="art" data-art="mocassin" data-color="#7a2d32"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Mocassins">Mocassins</span><span data-i18n="c4s">Semelle souple</span></h3></button>
       </div>
     </section>
 
@@ -668,7 +673,7 @@ fr:{prev:"Message précédent",next:"Message suivant",menu:"Menu",search:"Recher
 navHome:"Accueil",shoes:"Chaussures",bags:"Sacs",jewels:"Bijoux",navFaq:"Questions",promos:"Promotions",all:"Tout",
 logoSub:"CHAUSSURES POUR FEMME",searchPh:"Rechercher un modèle : escarpins, bottines, baskets…",
 heroEyebrow:"Nouvelle collection",heroTitle:"L'élégance au quotidien",heroText:"Escarpins, bottines, baskets, sandales : toutes vos chaussures, livrées partout au Maroc. Vous payez à la réception.",discover:"Découvrir",
-new:"Nouveauté",heroB:"Bottines en daim",seeSel:"Voir la sélection",
+new:"Nouveauté",heroB:"Mini bottines en suédine",seeSel:"Voir la sélection",seeModel:"Voir le modèle",
 t1:"Livraison gratuite",t1s:"Partout au Maroc, 24–72 h",t2:"Paiement à la livraison",t2s:"Vous payez en espèces",t3:"Échange facile",t3s:"Sous 7 jours",t4:"Service WhatsApp",t4s:"Réponse tous les jours",
 catEyebrow:"Acheter par catégorie",catTitle:"Trouvez votre style",c1s:"Talons 5 à 9 cm",c2s:"Daim & cuir synthétique",c3s:"Confort au quotidien",c4s:"Semelle souple",
 gridEyebrow:"La boutique",gridTitle:"Nouveautés de la saison",
@@ -704,7 +709,7 @@ ar:{prev:"الرسالة السابقة",next:"الرسالة التالية",me
 navHome:"الرئيسية",shoes:"أحذية",bags:"حقائب",jewels:"إكسسوارات",navFaq:"أسئلة",promos:"تخفيضات",all:"الكل",
 logoSub:"أحذية نسائية",searchPh:"ابحثي عن موديل: كعب، بوت، رياضي…",
 heroEyebrow:"تشكيلة جديدة",heroTitle:"الأناقة في كل يوم",heroText:"أحذية بكعب، بوت، أحذية رياضية وصنادل: كل أحذيتك مع توصيل لجميع مدن المغرب. الدفع عند الاستلام.",discover:"اكتشفي",
-new:"جديد",heroB:"بوت من الشامواه",seeSel:"شاهدي التشكيلة",
+new:"جديد",heroB:"بوت قصير من السويدين",seeSel:"شاهدي التشكيلة",seeModel:"شاهدي الموديل",
 t1:"توصيل مجاني",t1s:"لجميع مدن المغرب، 24–72 ساعة",t2:"الدفع عند الاستلام",t2s:"تدفعين نقداً",t3:"استبدال سهل",t3s:"خلال 7 أيام",t4:"خدمة واتساب",t4s:"نرد كل يوم",
 catEyebrow:"تسوقي حسب الفئة",catTitle:"اختاري أسلوبك",c1s:"كعب من 5 إلى 9 سم",c2s:"شامواه وجلد صناعي",c3s:"راحة كل يوم",c4s:"نعل مرن",
 gridEyebrow:"المتجر",gridTitle:"جديد الموسم",
@@ -1130,7 +1135,8 @@ function openLegal(k){
     tel:esc(CONFIG.phone||'—'),cndp:CONFIG.cndp?(ar?' رقم التصريح لدى اللجنة الوطنية CNDP: ':' Déclaration CNDP n° ')+esc(CONFIG.cndp)+'.':''};
   openModal(`<h3>${d.t}</h3><div class="legal-txt">${d.b(c)}</div><button class="btn ghost" data-close>${t('close')}</button>`);
 }
-document.addEventListener('click',e=>{const a=e.target.closest('[data-legal]');if(a){e.preventDefault();openLegal(a.dataset.legal)}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-legal]');if(a){e.preventDefault();openLegal(a.dataset.legal);return}
+  const o=e.target.closest('[data-open]');if(o){e.preventDefault();const id=+o.dataset.open;if(P.some(p=>p.id===id&&!p.hidden))openProduct(id);else setFilter(o.dataset.fallback||'all')}});
 
 /* ---------- points de présence ---------- */
 function renderStores(){
