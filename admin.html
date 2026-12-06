@@ -67,6 +67,14 @@ input[dir=rtl]{font-family:"Tajawal",var(--body)}
 .extras .x{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#efe6e8}
 .extras .x img{width:100%;height:100%;object-fit:cover}
 .extras .x button{position:absolute;top:3px;inset-inline-end:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgb(0 0 0 / .65);color:#fff;cursor:pointer;font-size:14px;line-height:1}
+.rowcard{border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end}
+.rowcard .w2{grid-column:span 2}.rowcard .w3{grid-column:span 3}
+@media (max-width:760px){.rowcard{grid-template-columns:1fr 1fr}.rowcard .w2,.rowcard .w3{grid-column:span 2}}
+.clrrow{display:grid;grid-template-columns:44px 1fr 1fr 64px auto;gap:8px;align-items:center}
+.clrrow input[type=color]{padding:2px;height:40px}
+.clrrow .cimg{width:64px;height:64px;border-radius:4px;background:#efe6e8;overflow:hidden;display:grid;place-items:center;font-size:11px;color:var(--muted);cursor:pointer;text-align:center}
+.clrrow .cimg img{width:100%;height:100%;object-fit:cover}
+@media (max-width:640px){.clrrow{grid-template-columns:44px 1fr 64px auto}.clrrow .car{display:none}}
 .check{flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
 .check input{width:auto}
 .msg{padding:10px 12px;border-radius:var(--r);font-size:14px;margin-top:10px}
@@ -111,6 +119,9 @@ code{background:color-mix(in srgb,var(--accent) 10%,transparent);padding:1px 5px
   <div class="bar">
     <div class="tabs" role="tablist" style="margin:0">
       <button class="tab" role="tab" aria-selected="true" data-tab="products">Produits</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="home">Accueil</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="stores">Boutiques</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="codes">Codes promo</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="settings">Réglages boutique</button>
     </div>
     <div class="row"><span id="state" class="saved">Tout est publié</span><button class="btn" id="publish" disabled>Publier sur le site</button></div>
@@ -153,7 +164,50 @@ code{background:color-mix(in srgb,var(--accent) 10%,transparent);padding:1px 5px
       </div>
       <p class="muted" style="margin:0">Pixel Meta : dans le Gestionnaire d'événements Meta, copiez l'identifiant de votre pixel (une suite de chiffres). Google Analytics : dans Admin → Flux de données, copiez l'« ID de mesure » qui commence par G-. Laissez vide si vous ne les utilisez pas.</p>
       <p class="muted" style="margin:0">WhatsApp : chiffres seulement, en commençant par 212, sans le 0. Exemple : 06 12 34 56 78 devient <code>212612345678</code>.</p>
+      <h3 style="margin-top:8px">Google (Search Console)</h3>
+      <label>Nom du fichier de validation Google<input id="s_gscFile" placeholder="ex. google1a2b3c4d5e6f7g8h.html"></label>
+      <p class="muted" style="margin:0">Dans Google Search Console, choisissez « Préfixe de l'URL », collez <code>https://simohammed2024.github.io/miss-glamour/</code>, puis la méthode « Fichier HTML ». Copiez ici le nom du fichier proposé par Google, cliquez sur « Publier sur le site », attendez 2 minutes, puis cliquez sur « Valider » dans Google.</p>
     </form>
+  </div>
+
+  <div id="tab-home" hidden class="card">
+    <h2>Page d'accueil</h2>
+    <p class="muted" style="margin-top:0">Grande photo, titre et messages de la barre du haut. Laissez une case vide pour garder le texte d'origine.</p>
+    <div class="edit">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="photo-box" id="h_photoBox">Photo d'origine</div>
+        <label class="btn ghost" style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--accent);cursor:pointer">Changer la grande photo<input type="file" id="h_photo" accept="image/*" hidden></label>
+        <button class="btn ghost" type="button" id="h_reset" style="font-size:14px">Remettre la photo d'origine</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+        <div class="grid2">
+          <label>Titre (français)<input id="h_title_fr" placeholder="L'élégance au quotidien"></label>
+          <label>Titre (arabe)<input id="h_title_ar" dir="rtl" placeholder="الأناقة في كل يوم"></label>
+        </div>
+        <div class="grid2">
+          <label>Texte (français)<input id="h_text_fr" placeholder="Escarpins, bottines, baskets…"></label>
+          <label>Texte (arabe)<input id="h_text_ar" dir="rtl"></label>
+        </div>
+        <h3 style="margin:6px 0 0">Barre du haut (messages qui défilent)</h3>
+        <div class="grid2"><label>Message 1 (français)<input id="h_bar0_fr" placeholder="−20 % sur la 2ᵉ paire achetée"></label><label>Message 1 (arabe)<input id="h_bar0_ar" dir="rtl"></label></div>
+        <div class="grid2"><label>Message 2 (français)<input id="h_bar1_fr" placeholder="Livraison gratuite partout au Maroc"></label><label>Message 2 (arabe)<input id="h_bar1_ar" dir="rtl"></label></div>
+        <div class="grid2"><label>Message 3 (français)<input id="h_bar2_fr" placeholder="Paiement à la livraison · Échange sous 7 jours"></label><label>Message 3 (arabe)<input id="h_bar2_ar" dir="rtl"></label></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-stores" hidden class="card">
+    <h2>Points de présence</h2>
+    <p class="muted" style="margin-top:0">Affichés dans la section « Boutiques » du site. Les points « Ouvert » sont proposés aux clientes comme lieu de retrait de leur commande.</p>
+    <div id="storesEd" style="display:flex;flex-direction:column;gap:12px"></div>
+    <button class="btn ghost" type="button" id="addStore" style="margin-top:12px">+ Ajouter une ville</button>
+  </div>
+
+  <div id="tab-codes" hidden class="card">
+    <h2>Codes promo</h2>
+    <p class="muted" style="margin-top:0">La cliente tape le code dans son panier. La remise s'ajoute après l'offre −20 % sur la 2ᵉ paire. Attention : les codes sont lisibles par une personne qui fouille le site, utilisez-les pour des opérations publiques (Instagram, influenceuses).</p>
+    <div id="codesEd" style="display:flex;flex-direction:column;gap:12px"></div>
+    <button class="btn ghost" type="button" id="addCode" style="margin-top:12px">+ Nouveau code</button>
   </div>
 </section>
 </div>
@@ -162,7 +216,7 @@ code{background:color-mix(in srgb,var(--accent) 10%,transparent);padding:1px 5px
 (function(){
 const REPO='SIMOHAMMED2024/miss-glamour',BRANCH='main',API='https://api.github.com/repos/'+REPO+'/contents/';
 const DEFAULT_PRODUCTS=[{"id": 1, "img": "photo-1596703263926-eb0762ee17e4", "n": {"fr": "Escarpins pointus noirs talon 8 cm", "ar": "حذاء بكعب أسود مدبب، كعب 8 سم"}, "cat": "chaussures", "sub": "Escarpins", "art": "escarpin", "c": "#1d1a1e", "bg": "#efe6e8", "p": 349, "old": 449, "tag": "Promo", "col": ["#1d1a1e", "#c9a77e", "#7a2d32"], "sizes": [36, 37, 38, 39, 40, 41]}, {"id": 2, "img": "photo-1761052720710-32349209f6b4", "n": {"fr": "Bottines en daim camel à lacets", "ar": "بوت قصير من الشامواه بلون الكاميل بأربطة"}, "cat": "chaussures", "sub": "Bottines", "art": "bottine", "c": "#9a6a45", "bg": "#f1e8e1", "p": 429, "tag": "Nouveau", "col": ["#9a6a45", "#1d1a1e"], "sizes": [36, 37, 38, 39, 40, 41]}, {"id": 3, "img": "photo-1544441892-794166f1e3be", "n": {"fr": "Baskets blanches basses", "ar": "حذاء رياضي أبيض منخفض"}, "cat": "chaussures", "sub": "Baskets", "art": "basket", "c": "#f7f5f3", "bg": "#e9e4ea", "p": 299, "col": ["#f7f5f3", "#e8c7c4"], "sizes": [36, 37, 38, 39, 40, 41]}, {"id": 4, "img": "photo-1676121270762-47c8d3a7b9d5", "n": {"fr": "Mocassins en daim marron à mors doré", "ar": "موكاسان من الشامواه البني بإكسسوار ذهبي"}, "cat": "chaussures", "sub": "Mocassins", "art": "mocassin", "c": "#7a2d32", "bg": "#f2e6e4", "p": 319, "old": 379, "tag": "Promo", "col": ["#7a2d32", "#1d1a1e", "#9a6a45"], "sizes": [36, 37, 38, 39, 40, 41]}, {"id": 5, "img": "photo-1770757685173-94df47a52b68", "n": {"fr": "Sandales à talon brides fines beige", "ar": "صندل بكعب وأشرطة رفيعة بلون بيج"}, "cat": "chaussures", "sub": "Sandales", "art": "sandale", "c": "#d8b8a6", "bg": "#f3ece6", "p": 279, "col": ["#d8b8a6", "#1d1a1e"], "sizes": [36, 37, 38, 39, 40, 41]}, {"id": 6, "img": "photo-1573100925118-870b8efc799d", "n": {"fr": "Escarpins vernis rose talon aiguille", "ar": "حذاء بكعب رفيع لامع بلون وردي"}, "cat": "chaussures", "sub": "Escarpins", "art": "escarpin", "c": "#d99aa6", "bg": "#f6ebee", "p": 369, "tag": "Nouveau", "col": ["#d99aa6", "#f7f5f3"], "sizes": [36, 37, 38, 39, 40, 41]}, {"id": 7, "img": "photo-1605733160314-4fc7dac4bb16", "n": {"fr": "Bottines marron zippées à clous", "ar": "بوت قصير بني بسحاب ومسامير"}, "cat": "chaussures", "sub": "Bottines", "art": "bottine", "c": "#8a5a3c", "bg": "#f1e8e1", "p": 449, "tag": "Best-seller", "col": ["#8a5a3c"], "sizes": [36, 37, 38, 39, 40, 41]}, {"id": 8, "img": "photo-1590099033615-be195f8d575c", "n": {"fr": "Sandales à talon nude avec nœud", "ar": "صندل بكعب بلون نود مع فيونكة"}, "cat": "chaussures", "sub": "Sandales", "art": "sandale", "c": "#d8b8a6", "bg": "#f3ece6", "p": 329, "old": 389, "tag": "Promo", "col": ["#d8b8a6"], "sizes": [36, 37, 38, 39, 40, 41]}, {"id": 9, "img": "photo-1554062097-69c634085c6d", "n": {"fr": "Mules sabots à talon bois", "ar": "ميول بكعب خشبي"}, "cat": "chaussures", "sub": "Mules", "art": "sandale", "c": "#8a5a3c", "bg": "#f3ece6", "p": 259, "col": ["#8a5a3c", "#1d1a1e"], "sizes": [36, 37, 38, 39, 40, 41]}, {"id": 10, "img": "photo-1535043934128-cf0b28d52f95", "n": {"fr": "Escarpins beige texturés", "ar": "حذاء بكعب بيج"}, "cat": "chaussures", "sub": "Escarpins", "art": "escarpin", "c": "#f7f5f3", "bg": "#efe9e6", "p": 359, "col": ["#f7f5f3", "#c0c0c0"], "sizes": [36, 37, 38, 39, 40, 41]}, {"id": 11, "img": "photo-1613662632164-7f2b081a5b46", "n": {"fr": "Mules plates à brides croisées camel", "ar": "ميول مسطحة بأشرطة متقاطعة بلون الكاميل"}, "cat": "chaussures", "sub": "Mules", "art": "sandale", "c": "#c47a3c", "bg": "#f2e6e4", "p": 219, "tag": "Nouveau", "col": ["#c47a3c", "#1d1a1e"], "sizes": [36, 37, 38, 39, 40, 41]}, {"id": 12, "img": "photo-1605733513549-de9b150bd70d", "n": {"fr": "Bottines noires bout rond", "ar": "بوت قصير أسود بمقدمة دائرية"}, "cat": "chaussures", "sub": "Bottines", "art": "bottine", "c": "#2a2528", "bg": "#e9e3e6", "p": 449, "col": ["#2a2528", "#6b4a3a"], "sizes": [36, 37, 38, 39, 40, 41]}];
-const SETTINGS_KEYS=['whatsapp','phone','address','city','hours','instagram','company','ice','sheetUrl','metaPixel','gaId'];
+const SETTINGS_KEYS=['whatsapp','phone','address','city','hours','instagram','company','ice','sheetUrl','metaPixel','gaId','gscFile'];
 const CATS={chaussures:{label:'Chaussures',subs:['Escarpins','Bottines','Baskets','Mocassins','Sandales','Mules','Ballerines']}};
 const ALL_SIZES=[35,36,37,38,39,40,41,42];
 const allOut=p=>p.cat==='chaussures'&&(p.sizes||[]).length>0&&(p.sizes||[]).every(s=>(p.soldOut||[]).includes(s));
@@ -199,9 +253,11 @@ async function login(tk,remember){
     const [pr,st]=await Promise.all([readJSON('products.json'),readJSON('settings.json')]);
     products=Array.isArray(pr)?pr:JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
     settings=st||{hours:'10h30 – 20h00',instagram:'shop_glamour_2024'};
+    settings.home=settings.home||{};settings.promoCodes=settings.promoCodes||[];
+    settings.stores=settings.stores||[{city:{fr:'Rabat',ar:'الرباط'},status:'open',address:'Mall Ait Baha, Avenue Hassan II',hours:'',map:'https://www.google.com/maps/search/?api=1&query=Mall%20Ait%20Baha%2C%20Avenue%20Hassan%20II%2C%20Rabat'},{city:{fr:'Salé',ar:'سلا'},status:'open',address:'Avenue Moulay Rachid, Hay Al Amal',hours:'',map:'https://www.google.com/maps/search/?api=1&query=Avenue%20Moulay%20Rachid%2C%20Hay%20Al%20Amal%2C%20Sal%C3%A9'},{city:{fr:'Casablanca',ar:'الدار البيضاء'},status:'soon'},{city:{fr:'Marrakech',ar:'مراكش'},status:'soon'},{city:{fr:'Tanger',ar:'طنجة'},status:'soon'}];
     if(remember)store.set('mg_admin_token',token);else store.del('mg_admin_token');
     $('login').hidden=true;$('app').hidden=false;$('logout').hidden=false;$('loginMsg').innerHTML='';
-    fillSettings();renderList();setDirty(!pr||!st);
+    fillSettings();fillHome();drawStores();drawCodes();renderList();setDirty(!pr||!st);
     if(!pr||!st)$('pubMsg').innerHTML='<div class="msg info">Première connexion : cliquez sur « Publier sur le site » pour créer le catalogue et les réglages.</div>';
   }catch(e){token='';$('loginMsg').innerHTML=`<div class="msg err">${esc(e.message)}</div>`}
 }
@@ -210,7 +266,7 @@ $('logout').onclick=()=>{if(dirty&&!window.__confirmLogout){$('pubMsg').innerHTM
 const saved=store.get('mg_admin_token');if(saved)login(saved,true);
 
 /* ----- onglets ----- */
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));$('tab-products').hidden=b.dataset.tab!=='products';$('tab-settings').hidden=b.dataset.tab!=='settings'});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[id^="tab-"]').forEach(x=>x.hidden=x.id!=='tab-'+b.dataset.tab)});
 
 function setDirty(v){dirty=v;$('publish').disabled=!v;$('state').textContent=v?'Changements non publiés':'Tout est publié';$('state').className=v?'pending':'saved'}
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
@@ -232,7 +288,7 @@ function renderList(){
 function openEdit(id){
   const isNew=id===null;
   const p=isNew?{id:Math.max(0,...products.map(x=>x.id))+1,n:{fr:'',ar:''},cat:'chaussures',sub:'Escarpins',p:'',sizes:[36,37,38,39,40,41],img:''}:JSON.parse(JSON.stringify(products.find(x=>x.id===id)));
-  editing={p,isNew,newImg:null,extras:[...(p.imgs||[])]};
+  editing={p,isNew,newImg:null,extras:[...(p.imgs||[])],colors:(p.colors||[]).map(c=>({...c,name:{...(c.name||{})}}))};
   $('listView').hidden=true;$('editView').hidden=false;window.scrollTo(0,0);
   $('editView').innerHTML=`
    <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">${isNew?'Nouveau produit':'Modifier le produit'}</h2><button class="btn ghost" id="backBtn">← Retour à la liste</button></div>
@@ -261,6 +317,10 @@ function openEdit(id){
       <div id="sizesWrap"><div class="muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:500;margin-bottom:6px">Pointures et stock</div>
         <div class="sizes" id="szBox">${ALL_SIZES.map(s=>{const st=!(p.sizes||[]).includes(s)?'none':(p.soldOut||[]).includes(s)?'out':'on';return `<button type="button" class="szb" data-s="${s}" data-st="${st}">${s}<small>${{none:'non proposée',on:'en stock',out:'épuisée'}[st]}</small></button>`}).join('')}</div>
         <p class="muted" style="margin:6px 0 0;font-size:13px">Touchez une pointure pour changer : <b style="color:var(--muted)">non proposée</b> → <b style="color:var(--ok)">en stock</b> → <b style="color:var(--err)">épuisée</b>. Une pointure épuisée reste visible mais barrée sur le site.</p></div>
+      <div><div class="muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:500;margin-bottom:6px">Couleurs (facultatif)</div>
+        <div id="clrEd" style="display:flex;flex-direction:column;gap:8px"></div>
+        <button class="btn ghost" type="button" id="addClr" style="margin-top:8px;font-size:14px">+ Ajouter une couleur</button>
+        <p class="muted" style="margin:4px 0 0;font-size:13px">Si vous ajoutez des couleurs, la cliente doit en choisir une. La photo de la couleur s'affiche quand elle la sélectionne.</p></div>
       <label class="check"><input type="checkbox" id="e_hidden" ${p.hidden?'checked':''}> Masquer ce produit sur le site (rupture de stock)</label>
       <div id="editErr"></div>
       <div class="row" style="justify-content:space-between">
@@ -275,6 +335,17 @@ function openEdit(id){
   $('szBox').onclick=e=>{const b=e.target.closest('.szb');if(!b)return;b.dataset.st=NEXT[b.dataset.st];b.querySelector('small').textContent=LBL[b.dataset.st]};
   const drawExtras=()=>{$('extras').innerHTML=editing.extras.map((x,i)=>`<div class="x"><img src="${esc(typeof x==='string'?srcOf(x):x.dataUrl)}" alt=""><button type="button" data-rm="${i}" aria-label="Retirer cette photo">✕</button></div>`).join('')};
   drawExtras();
+  const drawClr=()=>{$('clrEd').innerHTML=editing.colors.map((c,i)=>`<div class="clrrow" data-i="${i}">
+      <input type="color" value="${esc(c.hex||'#1d1a1e')}" data-k="hex" aria-label="Teinte">
+      <input placeholder="Nom (ex. Noir)" value="${esc(c.name.fr||'')}" data-k="fr">
+      <input class="car" dir="rtl" placeholder="الاسم" value="${esc(c.name.ar||'')}" data-k="ar">
+      <label class="cimg" title="Photo de cette couleur">${c.img||c.pending?`<img src="${esc(c.pending?c.pending.dataUrl:srcOf(c.img))}" alt="">`:'+ photo'}<input type="file" accept="image/*" hidden data-k="img"></label>
+      <button type="button" class="btn danger" data-rmc="${i}" style="padding:8px 10px" aria-label="Retirer cette couleur">✕</button></div>`).join('')};
+  drawClr();
+  $('addClr').onclick=()=>{editing.colors.push({hex:'#1d1a1e',name:{fr:'',ar:''}});drawClr()};
+  $('clrEd').oninput=e=>{const r=e.target.closest('.clrrow');if(!r)return;const c=editing.colors[+r.dataset.i],k=e.target.dataset.k;if(k==='hex')c.hex=e.target.value;else if(k==='fr'||k==='ar')c.name[k]=e.target.value};
+  $('clrEd').onchange=async e=>{if(e.target.dataset.k!=='img')return;const r=e.target.closest('.clrrow');const f=e.target.files[0];if(!f)return;try{editing.colors[+r.dataset.i].pending=await resize(f);drawClr()}catch(x){$('editErr').innerHTML='<div class="msg err">Cette image ne peut pas être lue.</div>'}};
+  $('clrEd').onclick=e=>{const b=e.target.closest('[data-rmc]');if(b){editing.colors.splice(+b.dataset.rmc,1);drawClr()}};
   $('extras').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;editing.extras.splice(+b.dataset.rm,1);drawExtras()};
   $('e_extra').onchange=async e=>{
     const files=[...e.target.files].slice(0,Math.max(0,4-editing.extras.length));
@@ -307,6 +378,9 @@ function openEdit(id){
     if($('e_hidden').checked)p.hidden=true;else delete p.hidden;
     p.imgs=editing.extras.map((x,i)=>{if(typeof x==='string')return x;const path=`images/produit-${p.id}-${Date.now().toString(36)}-${i+1}.jpg`;pendingImgs[path]=x;return path});
     if(!p.imgs.length)delete p.imgs;
+    if(editing.colors.some(c=>!String(c.name.fr||'').trim())){$('editErr').innerHTML='<div class="msg err">Donnez un nom à chaque couleur, ou retirez-la.</div>';return}
+    p.colors=editing.colors.map((c,i)=>{const o={hex:c.hex,name:{fr:c.name.fr.trim(),ar:(c.name.ar||'').trim()}};if(c.pending){const path=`images/produit-${p.id}-${Date.now().toString(36)}-c${i+1}.jpg`;pendingImgs[path]=c.pending;o.img=path}else if(c.img)o.img=c.img;return o});
+    if(!p.colors.length)delete p.colors;
     if(editing.newImg){const path=`images/produit-${p.id}-${Date.now().toString(36)}.jpg`;pendingImgs[path]=editing.newImg;p.img=path;delete p.art;p.bg='#f3ecee'}
     if(editing.isNew)products.unshift(p);else products=products.map(x=>x.id===p.id?p:x);
     setDirty(true);closeEdit();
@@ -325,11 +399,67 @@ function fillSettings(){SETTINGS_KEYS.forEach(k=>{$('s_'+k).value=settings[k]||'
 SETTINGS_KEYS.forEach(k=>$('s_'+k).addEventListener('input',()=>{settings[k]=$('s_'+k).value.trim();setDirty(true)}));
 $('setForm').onsubmit=e=>e.preventDefault();
 
+/* ----- accueil ----- */
+function fillHome(){const h=settings.home;
+  ['title','text'].forEach(k=>['fr','ar'].forEach(l=>{$(`h_${k}_${l}`).value=(h[k]&&h[k][l])||''}));
+  [0,1,2].forEach(i=>['fr','ar'].forEach(l=>{$(`h_bar${i}_${l}`).value=(h.bar&&h.bar[i]&&h.bar[i][l])||''}));
+  $('h_photoBox').innerHTML=h.img?`<img src="${esc(srcOf(h.img))}" alt="">`:'Photo d\'origine';}
+document.querySelectorAll('#tab-home input:not([type=file])').forEach(inp=>inp.addEventListener('input',()=>{
+  const h=settings.home,m=inp.id.match(/^h_(title|text|bar(\d))_(fr|ar)$/);if(!m)return;
+  if(m[2]!==undefined){h.bar=h.bar||[{},{},{}];while(h.bar.length<3)h.bar.push({});h.bar[+m[2]][m[3]]=inp.value.trim()}
+  else{h[m[1]]=h[m[1]]||{};h[m[1]][m[3]]=inp.value.trim()}
+  setDirty(true)}));
+$('h_photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const r=await resize(f);const path=`images/accueil-${Date.now().toString(36)}.jpg`;pendingImgs[path]=r;settings.home.img=path;fillHome();setDirty(true)}catch(x){$('pubMsg').innerHTML='<div class="msg err">Cette image ne peut pas être lue. Essayez une photo JPG ou PNG.</div>'}};
+$('h_reset').onclick=()=>{delete settings.home.img;fillHome();setDirty(true)};
+
+/* ----- boutiques ----- */
+function drawStores(){
+  $('storesEd').innerHTML=settings.stores.map((s,i)=>`<div class="rowcard" data-i="${i}">
+    <label>Ville<input data-k="fr" value="${esc(s.city&&s.city.fr||'')}"></label>
+    <label>Ville (arabe)<input data-k="ar" dir="rtl" value="${esc(s.city&&s.city.ar||'')}"></label>
+    <label>Statut<select data-k="status"><option value="open" ${s.status==='open'?'selected':''}>Ouvert</option><option value="soon" ${s.status!=='open'?'selected':''}>Bientôt</option></select></label>
+    <label class="w3">Adresse<input data-k="address" value="${esc(s.address||'')}" placeholder="Rue, quartier"></label>
+    <label class="w2">Horaires<input data-k="hours" value="${esc(s.hours||'')}" placeholder="10h30 – 22h00"></label>
+    <label class="w3">Lien Google Maps<input data-k="map" value="${esc(s.map||'')}" placeholder="https://maps.app.goo.gl/…"></label>
+    <button type="button" class="btn danger" data-rms="${i}">Retirer</button></div>`).join('')}
+$('storesEd').oninput=$('storesEd').onchange=e=>{const r=e.target.closest('.rowcard');if(!r)return;const s=settings.stores[+r.dataset.i],k=e.target.dataset.k;
+  if(k==='fr'||k==='ar'){s.city=s.city||{};s.city[k]=e.target.value.trim()}else if(k)s[k]=e.target.value.trim();setDirty(true)};
+$('storesEd').onclick=e=>{const b=e.target.closest('[data-rms]');if(b){settings.stores.splice(+b.dataset.rms,1);drawStores();setDirty(true)}};
+$('addStore').onclick=()=>{settings.stores.push({city:{fr:'',ar:''},status:'soon'});drawStores();setDirty(true)};
+
+/* ----- codes promo ----- */
+function drawCodes(){
+  $('codesEd').innerHTML=settings.promoCodes.length?settings.promoCodes.map((c,i)=>`<div class="rowcard" data-i="${i}">
+    <label class="w2">Code<input data-k="code" value="${esc(c.code||'')}" placeholder="INSTA10" style="text-transform:uppercase"></label>
+    <label>Type<select data-k="type"><option value="percent" ${c.type!=='amount'?'selected':''}>%</option><option value="amount" ${c.type==='amount'?'selected':''}>DH</option></select></label>
+    <label>Valeur<input data-k="value" type="number" min="1" value="${esc(c.value||'')}"></label>
+    <label>Panier minimum (DH)<input data-k="min" type="number" min="0" value="${esc(c.min||'')}" placeholder="aucun"></label>
+    <label>Valable jusqu'au<input data-k="until" type="date" value="${esc(c.until||'')}"></label>
+    <label class="check w2"><input type="checkbox" data-k="active" ${c.active!==false?'checked':''}> Code actif</label>
+    <button type="button" class="btn danger" data-rmk="${i}">Supprimer</button></div>`).join(''):'<p class="muted">Aucun code pour le moment.</p>'}
+$('codesEd').oninput=$('codesEd').onchange=e=>{const r=e.target.closest('.rowcard');if(!r)return;const c=settings.promoCodes[+r.dataset.i],k=e.target.dataset.k;if(!k)return;
+  if(k==='active')c.active=e.target.checked;else if(k==='value'||k==='min'){const n=Number(e.target.value);if(n>0)c[k]=n;else delete c[k]}
+  else if(k==='code')c.code=e.target.value.trim().toUpperCase().replace(/\s/g,'');else if(k==='until'){if(e.target.value)c.until=e.target.value;else delete c.until}else c[k]=e.target.value;setDirty(true)};
+$('codesEd').onclick=e=>{const b=e.target.closest('[data-rmk]');if(b){settings.promoCodes.splice(+b.dataset.rmk,1);drawCodes();setDirty(true)}};
+$('addCode').onclick=()=>{settings.promoCodes.push({code:'',type:'percent',value:10,active:true});drawCodes();setDirty(true)};
+
+/* ----- plan du site pour Google ----- */
+const SITE='https://simohammed2024.github.io/miss-glamour/';
+function sitemap(){const d=new Date().toISOString().slice(0,10);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+  [`<url><loc>${SITE}</loc><lastmod>${d}</lastmod><priority>1.0</priority></url>`,...products.filter(p=>!p.hidden).map(p=>`<url><loc>${SITE}?p=${p.id}</loc><lastmod>${d}</lastmod></url>`)].join('\n')+'\n</urlset>\n'}
+async function writeNew(path,b64,msg){if(!sha[path]){try{const f=await gh(path);if(f)sha[path]=f.sha}catch(e){}}return writeFile(path,b64,msg)}
+
 /* ----- publication ----- */
 $('publish').onclick=async()=>{
   const b=$('publish');b.disabled=true;
   if(settings.whatsapp)settings.whatsapp=settings.whatsapp.replace(/\D/g,'').replace(/^0/,'212');
-  const used=new Set(products.flatMap(p=>[p.img,...(p.imgs||[])]));
+  const codes=settings.promoCodes.map(c=>c.code).filter(Boolean);
+  if(settings.promoCodes.some(c=>!c.code||!(c.value>0))||new Set(codes).size!==codes.length){b.disabled=false;$('pubMsg').innerHTML='<div class="msg err">Codes promo : chaque code doit avoir un nom unique et une valeur. Corrigez l\'onglet « Codes promo » puis publiez.</div>';return}
+  if(settings.promoCodes.some(c=>c.type!=='amount'&&c.value>90)){b.disabled=false;$('pubMsg').innerHTML='<div class="msg err">Codes promo : une remise en % doit être de 90 % maximum.</div>';return}
+  settings.stores=settings.stores.filter(s=>s.city&&(s.city.fr||s.city.ar));
+  if(settings.gscFile&&!/^google[0-9a-f]+\.html$/.test(settings.gscFile)){b.disabled=false;$('pubMsg').innerHTML='<div class="msg err">Le nom du fichier Google doit ressembler à google1a2b3c….html. Copiez-le exactement depuis Search Console.</div>';return}
+  const used=new Set(products.flatMap(p=>[p.img,...(p.imgs||[]),...(p.colors||[]).map(c=>c.img)]).concat([settings.home&&settings.home.img]));
   const imgs=Object.keys(pendingImgs).filter(k=>used.has(k));
   try{
     let i=0;
@@ -337,6 +467,8 @@ $('publish').onclick=async()=>{
     $('pubMsg').innerHTML='<div class="msg info">Mise à jour du catalogue…</div>';
     await writeFile('products.json',b64enc(JSON.stringify(products,null,1)),'Catalogue mis à jour depuis l\'administration');
     await writeFile('settings.json',b64enc(JSON.stringify(settings,null,1)),'Réglages mis à jour depuis l\'administration');
+    await writeNew('sitemap.xml',b64enc(sitemap()),'Plan du site');
+    if(settings.gscFile&&!sha[settings.gscFile])await writeNew(settings.gscFile,b64enc('google-site-verification: '+settings.gscFile),'Validation Google');
     pendingImgs={};setDirty(false);renderList();
     $('pubMsg').innerHTML='<div class="msg ok">Publié. Le site est à jour dans 1 à 2 minutes (actualisez la page du site).</div>';
   }catch(e){
