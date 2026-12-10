@@ -178,6 +178,17 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:
 .field input{flex:1 1 200px;width:auto}
 .ok-msg{color:var(--ok);font-size:14px;margin-top:10px}
 @media (max-width:860px){.about{grid-template-columns:1fr;gap:28px}}
+.quote{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:start}
+.quote-intro p{color:var(--muted);max-width:46ch;margin:0 0 18px}
+.quote-intro ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.quote-intro li{padding-inline-start:22px;position:relative}
+.quote-intro li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--gold)}
+.quote-form{background:var(--surface);border-radius:var(--r);padding:32px}
+.quote-form{position:relative}
+.quote-form .hp{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+.quote-form .req{color:#c0392b}
+.quote-done{background:var(--surface);border-radius:var(--r);padding:32px;display:grid;gap:14px;justify-items:start}
+@media (max-width:860px){.quote{grid-template-columns:1fr;gap:24px}.quote-form,.quote-done{padding:22px}}
 
 /* pied de page */
 footer{margin-top:72px;background:var(--surface);border-top:1px solid var(--line)}
@@ -518,6 +529,7 @@ html[dir="rtl"] .logo{font-family:var(--display)}
     <a href="#nouveautes" data-filter="Sandales" data-i18n="Sandales">Sandales</a>
     <a href="#boutiques" data-i18n="navStores">Boutiques</a>
     <a href="#faq" data-i18n="navFaq">Questions</a>
+    <a href="#devis" data-i18n="navQuote">Demande de devis</a>
     <a href="#" id="langMobile">عربي</a>
   </nav>
   <div class="wrap" id="searchRow" hidden style="padding-block:0 14px;display:block">
@@ -598,6 +610,21 @@ html[dir="rtl"] .logo{font-family:var(--display)}
       </div>
     </section>
 
+    <section id="devis">
+      <div class="sec-head"><div><div class="eyebrow" data-i18n="quoteEyebrow">Demande de devis</div><h2 data-i18n="quoteTitle">Un projet particulier ?</h2></div></div>
+      <div class="quote">
+        <div class="quote-intro">
+          <p data-i18n="quoteText">Achat en gros, commande pour un mariage ou un événement, modèle ou pointure introuvable : décrivez votre besoin, nous vous répondons avec un devis personnalisé.</p>
+          <ul>
+            <li data-i18n="quoteB1">Réponse sous 24 h, par téléphone ou WhatsApp</li>
+            <li data-i18n="quoteB2">Tarifs dégressifs à partir de plusieurs paires</li>
+            <li data-i18n="quoteB3">Devis gratuit et sans engagement</li>
+          </ul>
+        </div>
+        <div id="quoteBox" aria-live="polite"></div>
+      </div>
+    </section>
+
     <section>
       <div class="about">
         <div>
@@ -642,6 +669,7 @@ html[dir="rtl"] .logo{font-family:var(--display)}
       <li><a href="#faq" data-i18n="q3">Et si la pointure ne va pas ?</a></li>
       <li><a href="#faq" data-i18n="q2">Comment je paie ?</a></li>
       <li><a href="#faq" data-i18n="sizeGuide">Guide des pointures</a></li>
+      <li><a href="#devis" data-i18n="navQuote">Demande de devis</a></li>
       <li><a href="#" data-legal="ret" data-i18n="lRet">Échanges et retours</a></li>
       <li><a href="#" data-legal="cgv" data-i18n="lCgv">Conditions de vente</a></li>
       <li><a href="#" data-legal="priv" data-i18n="lPriv">Confidentialité</a></li>
@@ -720,6 +748,17 @@ thanksWa:"Envoyez aussi votre commande sur WhatsApp pour une confirmation plus r
 waTitle:"Écrivez-nous sur WhatsApp",waText:"Une question sur un modèle ou une pointure ? Nous répondons tous les jours.",waOpen:"Ouvrir WhatsApp",
 waHello:"Bonjour Miss Glamour, j'ai une question :",dh:"DH",reviews:"avis",
 Escarpins:"Escarpins",Bottines:"Bottines",Baskets:"Baskets",Mocassins:"Mocassins",Sandales:"Sandales",Mules:"Mules",Ballerines:"Ballerines",Bottes:"Bottes",Sabots:"Sabots","Sandales plates":"Sandales plates & médicales","Sandales soirée":"Sandales de soirée",Sacs:"Sacs",Colliers:"Colliers","Boucles d'oreilles":"Boucles d'oreilles",Bracelets:"Bracelets",
+navQuote:"Demande de devis",quoteEyebrow:"Demande de devis",quoteTitle:"Un projet particulier ?",
+quoteText:"Achat en gros, commande pour un mariage ou un événement, modèle ou pointure introuvable : décrivez votre besoin, nous vous répondons avec un devis personnalisé.",
+quoteB1:"Réponse sous 24 h, par téléphone ou WhatsApp",quoteB2:"Tarifs dégressifs à partir de plusieurs paires",quoteB3:"Devis gratuit et sans engagement",
+qName:"Nom complet",qTel:"Téléphone",qEmail:"E-mail",qOpt:"facultatif",qKind:"Type de demande",qPick:"Choisir…",
+qKinds:["Achat en gros / revendeuse","Commande groupée (mariage, événement)","Modèle ou pointure spéciale","Autre demande"],
+qModels:"Modèles souhaités",qModelsPh:"Ex. : escarpins noirs talon 8 cm, bottines suédine…",qQty:"Nombre de paires",qCity:"Ville",qDate:"Date souhaitée",
+qMsg:"Votre demande",qMsgPh:"Pointures, couleurs, budget, délai… tout ce qui nous aide à préparer votre devis.",qSend:"Envoyer ma demande",
+qPrivacy:"Vos informations servent uniquement à répondre à votre demande de devis.",
+qErrReq:"Remplissez les champs obligatoires (*).",qErrMsg:"Décrivez votre demande en quelques mots (10 caractères minimum).",qErrEmail:"Cette adresse e-mail n'est pas valide.",
+qThanks:n=>`Merci ${n}, votre demande est envoyée !`,qThanksText:"Nous vous recontactons sous 24 h avec votre devis.",qNo:"N° de demande :",
+qWa:"Pour une réponse plus rapide, envoyez-la aussi sur WhatsApp :",qNew:"Faire une autre demande",qWaHello:"Bonjour Miss Glamour, voici ma demande de devis",
 Promo:"Promo",Nouveau:"Nouveau","Best-seller":"Best-seller",langBtn:"عربي"},
 ar:{prev:"الرسالة السابقة",next:"الرسالة التالية",menu:"القائمة",search:"بحث",cart:"السلة",close:"إغلاق",
 navHome:"الرئيسية",shoes:"أحذية",bags:"حقائب",jewels:"إكسسوارات",navFaq:"أسئلة",promos:"تخفيضات",all:"الكل",
@@ -756,6 +795,17 @@ thanksWa:"أرسلي طلبك أيضاً عبر واتساب لتأكيد أسر
 waTitle:"راسلينا على واتساب",waText:"عندك سؤال عن موديل أو مقاس؟ نرد عليك كل يوم.",waOpen:"فتح واتساب",
 waHello:"السلام عليكم Miss Glamour، عندي سؤال:",dh:"درهم",reviews:"تقييم",
 Escarpins:"أحذية بكعب",Bottines:"بوت قصير",Baskets:"أحذية رياضية",Mocassins:"موكاسان",Sandales:"صنادل",Mules:"ميول",Ballerines:"بالرينا",Bottes:"بوت طويل",Sabots:"سابو","Sandales plates":"صنادل مسطحة وطبية","Sandales soirée":"صنادل السهرة",Sacs:"حقائب",Colliers:"قلائد","Boucles d'oreilles":"أقراط",Bracelets:"أساور",
+navQuote:"طلب عرض سعر",quoteEyebrow:"طلب عرض سعر",quoteTitle:"عندك طلب خاص؟",
+quoteText:"شراء بالجملة، طلب لعرس أو مناسبة، موديل أو مقاس غير متوفر: صفي لنا طلبك ونرسل لك عرض سعر خاص بك.",
+quoteB1:"نرد عليك خلال 24 ساعة عبر الهاتف أو واتساب",quoteB2:"أسعار تنازلية ابتداءً من عدة أزواج",quoteB3:"عرض سعر مجاني وبدون التزام",
+qName:"الاسم الكامل",qTel:"الهاتف",qEmail:"البريد الإلكتروني",qOpt:"اختياري",qKind:"نوع الطلب",qPick:"اختاري…",
+qKinds:["شراء بالجملة / إعادة البيع","طلب جماعي (عرس، مناسبة)","موديل أو مقاس خاص","طلب آخر"],
+qModels:"الموديلات المطلوبة",qModelsPh:"مثلاً: حذاء أسود بكعب 8 سم، بوت قصير من الشامواه…",qQty:"عدد الأزواج",qCity:"المدينة",qDate:"التاريخ المرغوب",
+qMsg:"طلبك",qMsgPh:"المقاسات، الألوان، الميزانية، الأجل… كل ما يساعدنا على تحضير عرضك.",qSend:"إرسال الطلب",
+qPrivacy:"تُستعمل معلوماتك فقط للرد على طلب عرض السعر.",
+qErrReq:"املئي الحقول الإجبارية (*).",qErrMsg:"صفي طلبك في بضع كلمات (10 أحرف على الأقل).",qErrEmail:"البريد الإلكتروني غير صحيح.",
+qThanks:n=>`شكراً ${n}، تم إرسال طلبك!`,qThanksText:"سنتصل بك خلال 24 ساعة مع عرض السعر.",qNo:"رقم الطلب:",
+qWa:"لرد أسرع، أرسلي طلبك أيضاً عبر واتساب:",qNew:"طلب جديد",qWaHello:"السلام عليكم Miss Glamour، هذا طلب عرض السعر ديالي",
 Promo:"تخفيض",Nouveau:"جديد","Best-seller":"الأكثر مبيعاً",langBtn:"Français"}
 };
 let lang='fr';try{lang=localStorage.getItem('mg_lang')||(navigator.language||'').startsWith('ar')&&'ar'||'fr'}catch(e){}
@@ -850,7 +900,7 @@ function applyLang(){
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
   document.getElementById('lang').textContent=t('langBtn');document.getElementById('langMobile').textContent=t('langBtn');
   applyHome();pi=Math.min(pi,promoList().length-1);pt.textContent=promoList()[pi];
-  renderChips();render();updateCart();renderContact();renderStores();
+  renderChips();render();updateCart();renderContact();renderStores();renderQuote();
   document.querySelectorAll('.size-tbl').forEach(el=>el.innerHTML=sizeTable());
 }
 function toggleLang(e){if(e)e.preventDefault();lang=lang==='ar'?'fr':'ar';try{localStorage.setItem('mg_lang',lang)}catch(err){}applyLang();document.getElementById('mobileNav').hidden=true}
@@ -1166,6 +1216,65 @@ function renderStores(){
 }
 
 /* ---------- newsletter, WhatsApp, contact ---------- */
+/* ---------- demande de devis ---------- */
+const QF=['q_name','q_tel','q_email','q_kind','q_models','q_qty','q_city','q_date','q_msg'];
+const quote={vals:{},done:null,t0:Date.now()};
+function renderQuote(){
+  const box=document.getElementById('quoteBox');if(!box)return;
+  const form=document.getElementById('quoteForm');
+  if(form)QF.forEach(id=>{quote.vals[id]=document.getElementById(id).value});
+  if(quote.done){
+    const d=quote.done,link=waLink(d.waMsg);
+    box.innerHTML=`<div class="quote-done"><h3 style="font-size:26px;margin:0">${esc(t('qThanks')(d.first))}</h3>
+      <div class="order-id">${t('qNo')} <b>${esc(d.id)}</b></div><p style="margin:0">${t('qThanksText')}</p>
+      ${link?`<p class="demo-note" style="margin:0">${t('qWa')}</p><a class="btn wa-btn" href="${link}" target="_blank" rel="noopener">${t('sendWa')}</a>`:''}
+      <button class="btn ghost" type="button" id="quoteNew">${t('qNew')}</button></div>`;
+    document.getElementById('quoteNew').onclick=()=>{quote.done=null;quote.vals={};quote.t0=Date.now();renderQuote();document.getElementById('q_name').focus()};
+    return;
+  }
+  const o=`<small style="text-transform:none;letter-spacing:0">(${t('qOpt')})</small>`;const r=' <span class="req" aria-hidden="true">*</span>';
+  const today=new Date().toISOString().slice(0,10);
+  box.innerHTML=`<form id="quoteForm" class="quote-form form-grid" novalidate>
+   <label><span>${t('qName')}${r}</span><input id="q_name" required autocomplete="name" maxlength="120"></label>
+   <label><span>${t('qTel')}${r}</span><input id="q_tel" required type="tel" inputmode="tel" autocomplete="tel" placeholder="06 __ __ __ __" dir="ltr" maxlength="20"></label>
+   <label><span>${t('qEmail')} ${o}</span><input id="q_email" type="email" autocomplete="email" dir="ltr" maxlength="200"></label>
+   <label><span>${t('qKind')}${r}</span><select id="q_kind" required><option value="">${t('qPick')}</option>${t('qKinds').map((k,i)=>`<option value="${i}">${esc(k)}</option>`).join('')}</select></label>
+   <label class="span"><span>${t('qModels')} ${o}</span><input id="q_models" maxlength="500" placeholder="${esc(t('qModelsPh'))}"></label>
+   <label><span>${t('qQty')} ${o}</span><input id="q_qty" type="number" min="1" max="10000" inputmode="numeric" dir="ltr"></label>
+   <label><span>${t('qCity')} ${o}</span><select id="q_city"><option value="">${t('fPick')}</option>${CITIES.map(([fr,ar])=>`<option value="${fr}">${lang==='ar'?ar:fr}</option>`).join('')}</select></label>
+   <label class="span"><span>${t('qDate')} ${o}</span><input id="q_date" type="date" min="${today}" dir="ltr"></label>
+   <label class="span"><span>${t('qMsg')}${r}</span><textarea id="q_msg" rows="4" required maxlength="3000" placeholder="${esc(t('qMsgPh'))}"></textarea></label>
+   <div class="hp" aria-hidden="true"><label>Site web<input id="q_web" tabindex="-1" autocomplete="off"></label></div>
+   <p class="demo-note span" style="margin:0">${t('qPrivacy')}</p>
+   <p class="err span" id="q_err" role="alert" hidden></p>
+   <button class="btn span" type="submit">${t('qSend')}</button>
+  </form>`;
+  QF.forEach(id=>{if(quote.vals[id])document.getElementById(id).value=quote.vals[id]});
+  document.getElementById('quoteForm').onsubmit=sendQuote;
+}
+function sendQuote(e){
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim(),err=document.getElementById('q_err');
+  const fail=(msg,id)=>{err.textContent=msg;err.hidden=false;if(id)document.getElementById(id).focus()};
+  const tel=v('q_tel').replace(/[\s.\-]/g,''),email=v('q_email');
+  if(!v('q_name'))return fail(t('qErrReq'),'q_name');
+  if(!v('q_tel'))return fail(t('qErrReq'),'q_tel');
+  if(!/^(\+212|00212|0)[5-7]\d{8}$/.test(tel))return fail(t('telErr'),'q_tel');
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail(t('qErrEmail'),'q_email');
+  if(v('q_kind')==='')return fail(t('qErrReq'),'q_kind');
+  if(v('q_msg').length<10)return fail(t('qErrMsg'),'q_msg');
+  err.hidden=true;
+  const web=v('q_web');
+  if(web||Date.now()-quote.t0<3000){quote.done={id:'—',first:v('q_name').split(' ')[0],waMsg:''};renderQuote();return}
+  const id=orderId().replace(/^MG-/,'DV-'),kind=T.fr.qKinds[+v('q_kind')]||'';
+  const city=v('q_city'),date=v('q_date'),qty=v('q_qty');
+  const data={type:'devis',id,name:v('q_name'),tel,email,kind,models:v('q_models'),qty,city,date,msg:v('q_msg'),lang,web};
+  sendToSheet(data);
+  const waMsg=`${t('qWaHello')} ${id} :\n• ${kind}${data.models?'\n• '+data.models:''}${qty?'\n• '+qty+(lang==='ar'?' زوج':' paire(s)'):''}${city?'\n• '+city:''}${date?'\n• '+date:''}\n\n${data.msg}\n\n${data.name} – ${tel}`;
+  quote.done={id,first:data.name.split(' ')[0],waMsg};quote.vals={};
+  renderQuote();document.getElementById('devis').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
 document.getElementById('newsForm').onsubmit=e=>{e.preventDefault();sendToSheet({type:'newsletter',email:document.getElementById('newsEmail').value.trim(),lang});document.getElementById('newsOk').hidden=false;e.target.reset()};
 const waBtn=document.getElementById('waBtn');
 function setupWa(){waBtn.hidden=!CONFIG.whatsapp;if(CONFIG.whatsapp){waBtn.hidden=false;waBtn.onclick=()=>openModal(`<h3>${t('waTitle')}</h3><p style="margin:0">${t('waText')}</p>${CONFIG.phone?`<p style="margin:0" dir="ltr"><b>${esc(CONFIG.phone)}</b></p>`:''}<a class="btn wa-btn" href="${waLink(t('waHello'))}" target="_blank" rel="noopener">${t('waOpen')}</a><button class="btn ghost" data-close>${t('close')}</button>`)}}
