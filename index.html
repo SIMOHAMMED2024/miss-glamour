@@ -7,38 +7,23 @@
 <title>Miss Glamour</title>
 <meta name="description" content="Miss Glamour : chaussures pour femme – escarpins, bottines, baskets, sandales. Livraison gratuite partout au Maroc, paiement à la livraison.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Miss Glamour">
-<meta property="og:title" content="Miss Glamour · Chaussures pour femme">
-<meta property="og:description" content="Escarpins, bottines, baskets, sandales. Livraison gratuite partout au Maroc, paiement à la livraison.">
-<meta property="og:image" content="https://simohammed2024.github.io/miss-glamour/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://simohammed2024.github.io/miss-glamour/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#141210">
-<script>/* thème selon l'heure : blanc de 7h à 19h, noir le soir */(function(){try{var x=new Date().getHours();document.documentElement.setAttribute('data-theme',x>=7&&x<19?'light':'dark')}catch(e){}})();</script>
-<link rel="icon" type="image/png" href="apple-touch-icon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Montserrat:wght@300;400;500;600&family=Tajawal:wght@400;500;700&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&family=Tajawal:wght@400;500;700&family=Amiri:wght@400;700&display=swap">
 <style>
-/* Direction « Luxe noir & or » — ivoire, noir d'encre, laiton doré ; Bodoni Moda (titres) + Montserrat (texte).
-   Accueil : bandeau → héros → réassurance → boutique → catégories → offre → boutiques → FAQ → maison. */
+/* Layout : boutique e-commerce — barre promo, en-tête collant, héros en deux images, tuiles catégories, grille produits filtrable, avis, newsletter, pied de page. */
 :root{
-  --bg:#fbf8f3; --surface:#f3ede3; --surface-2:#e9e0d2; --ink:#141210; --muted:#6e655b;
-  --line:#e4dacb; --accent:#141210; --accent-ink:#fbf8f3; --blush:#ece3d6; --gold:#a8834a;
-  --ok:#2f7d5b; --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif; --body:"Montserrat","Avenir Next","Segoe UI",system-ui,sans-serif;
-  --r:0px;
+  --bg:#ffffff; --surface:#f6eff0; --surface-2:#eadfe1; --ink:#1d1a1e; --muted:#6f6670;
+  --line:#e6dcde; --accent:#5b2a4a; --accent-ink:#ffffff; --blush:#e8c7c4; --gold:#b48a4e;
+  --ok:#2f7d5b; --display:"Italiana","Didot","Bodoni 72",Georgia,serif; --body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --r:4px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f0e0d; --surface:#1a1816; --surface-2:#24211e; --ink:#f3ede3; --muted:#a39a8e;
-  --line:#2e2a26; --accent:#c9a46a; --accent-ink:#0f0e0d; --blush:#24211e; --gold:#c9a46a; --ok:#6fcf9f; color-scheme:dark}}
+  --bg:#141215; --surface:#1f1b20; --surface-2:#2a242b; --ink:#f3eef2; --muted:#a99fa9;
+  --line:#352e36; --accent:#d9a5c6; --accent-ink:#1d1a1e; --blush:#4a3540; --gold:#d3ad72; --ok:#6fcf9f; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f0e0d; --surface:#1a1816; --surface-2:#24211e; --ink:#f3ede3; --muted:#a39a8e;
-  --line:#2e2a26; --accent:#c9a46a; --accent-ink:#0f0e0d; --blush:#24211e; --gold:#c9a46a; --ok:#6fcf9f; color-scheme:dark}
+  --bg:#141215; --surface:#1f1b20; --surface-2:#2a242b; --ink:#f3eef2; --muted:#a99fa9;
+  --line:#352e36; --accent:#d9a5c6; --accent-ink:#1d1a1e; --blush:#4a3540; --gold:#d3ad72; --ok:#6fcf9f; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;font-weight:400}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
@@ -274,210 +259,7 @@ html[dir="rtl"] .offer .big{border-left:0;border-right:1px solid color-mix(in sr
 .btn.wa-btn:hover{background:transparent;color:#1f9d55}
 .err{color:#c0392b;font-size:13px}
 .modal>.scrim{z-index:0}
-/* galerie produit */
-.gal{min-width:0}
-.gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:var(--r);scrollbar-width:none}
-.gal-track::-webkit-scrollbar{display:none}
-.gal-track>.img{flex:0 0 100%;scroll-snap-align:start;position:relative;overflow:hidden}
-.gal-thumbs{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.gal-thumb{width:52px;height:64px;padding:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--surface)}
-.gal-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.gal-thumb[aria-current="true"]{border-color:var(--ink);outline:1px solid var(--ink)}
-.card .more-ph{position:absolute;bottom:10px;inset-inline-end:10px;background:var(--bg);color:var(--ink);font-size:11px;padding:3px 7px;border-radius:2px;z-index:2}
-/* pointures */
-.size:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
-.size-guide summary{cursor:pointer;font-size:13px;color:var(--accent);text-decoration:underline;list-style:none;display:inline}
-.size-table{border-collapse:collapse;margin-top:8px;font-size:13px;font-variant-numeric:tabular-nums;width:100%}
-.size-table th,.size-table td{border:1px solid var(--line);padding:5px 8px;text-align:center}
-.size-table th{background:var(--surface);font-weight:500}
-.tbl-wrap{overflow-x:auto;max-width:100%}
-.tag.out{background:var(--ink);color:var(--bg)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-/* favoris */
-.fav{position:absolute;top:8px;inset-inline-end:8px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:color-mix(in srgb,var(--bg) 85%,transparent);display:grid;place-items:center;cursor:pointer}
-.fav svg{width:19px;height:19px;fill:none;stroke:var(--ink);stroke-width:1.6}
-.fav[aria-pressed="true"] svg{fill:#d6336c;stroke:#d6336c}
-@media (hover:hover){.card:hover .more-ph{opacity:0}}
-/* couleurs */
-.colors{display:flex;gap:8px;flex-wrap:wrap}
-.clr{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--c);cursor:pointer;box-shadow:inset 0 0 0 3px var(--bg)}
-.clr[aria-pressed="true"]{border:2px solid var(--ink)}
-/* code promo */
-.code-form{display:flex;gap:8px}
-.code-form input{flex:1;min-width:0;text-transform:uppercase}
-.code-form .btn{padding:10px 14px;font-size:12px}
-/* mode de réception */
-.recv{border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;display:flex;flex-direction:column;gap:6px;margin:0}
-.recv legend{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 4px}
-.opt{flex-direction:row!important;align-items:center;gap:8px!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;color:var(--ink)!important}
-.opt input{width:auto}
-/* boutiques */
-.stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.store{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
-.store p{margin:0;color:var(--muted);font-size:14px}
-.store .row-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.store b{font-family:var(--display);font-size:24px;font-weight:400}
-html[dir="rtl"] .store b{font-family:"Amiri",var(--display);font-weight:700}
-.store .st{font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:20px;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);font-weight:500}
-.store.is-soon{border-style:dashed}
-.store.is-soon .st{background:var(--surface);color:var(--muted)}
-.store a{font-size:14px;color:var(--accent);text-decoration:underline}
-.legal-txt{font-size:14px;line-height:1.6;color:var(--ink)}
-.legal-txt h4{margin:14px 0 4px;font-size:15px;font-weight:600}
-.legal-txt p{margin:0 0 6px;color:var(--muted)}
 .modal>.modal-box{z-index:1}
-
-/* ================= DIRECTION LUXE NOIR & OR ================= */
-body{font-size:14.5px;font-weight:400;letter-spacing:.01em}
-h1,h2,h3{font-weight:400;letter-spacing:.005em}
-.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.28em;font-weight:500}
-.promo{background:#141210;color:#d9c39a;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.promo button{color:#d9c39a}
-header.top{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}
-.logo{font-size:25px;letter-spacing:.16em;font-weight:400;text-transform:uppercase;white-space:nowrap}
-.logo small{font-size:8.5px;letter-spacing:.42em;color:var(--gold);margin-top:6px;white-space:nowrap}
-@media (max-width:900px){.logo{font-size:19px;letter-spacing:.1em}.logo small{font-size:7.5px;letter-spacing:.28em}}
-/* en-tête : logo à gauche, menu au centre, icônes à droite (téléphone : logo à gauche, menu ≡ à droite) */
-.top .wrap{grid-template-columns:auto 1fr auto}
-.top .wrap>.logo{order:-1;text-align:start}
-.top .wrap>div:first-of-type{justify-content:center}
-@media (max-width:900px){.top .wrap{grid-template-columns:1fr auto auto}.top .wrap>div:first-of-type{order:3}}
-@media (max-width:700px){.trust b{font-size:10.5px;letter-spacing:.08em}.trust span{font-size:11px}.trust div{padding:16px 8px}}
-nav.main{font-size:11px;letter-spacing:.18em;font-weight:500;gap:22px}
-@media (max-width:1200px){nav.main a[href="#faq"]{display:none}}
-@media (max-width:1060px){nav.main a[href="#boutiques"]{display:none}}
-.btn{border-radius:0;font-size:11px;letter-spacing:.26em;padding:15px 30px;font-weight:500}
-.lang{border-radius:0;font-size:11px}
-/* héros */
-.hero{grid-template-columns:1.6fr 1fr;gap:14px;padding-block:14px}
-.hero-card{border-radius:0;min-height:560px;padding:44px}
-.hero-card.b{min-height:auto}
-.hero-copy h1{font-style:italic;font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-.01em}
-.hero-card.b h2{font-style:italic}
-.hero-copy p{font-weight:300;font-size:15px;max-width:42ch}
-.has-photo .eyebrow{color:#e5cfa3!important}
-.hero-card.has-photo::after,.cat.has-photo::after{background:linear-gradient(to top,rgb(10 8 6 / .78),rgb(10 8 6 / .05) 65%)}
-@media (max-width:820px){.hero{grid-template-columns:1fr}.hero-card{min-height:480px;padding:28px}.hero-card.b{min-height:220px}}
-/* héros pleine largeur avec le visuel principal ; « Nouveauté » en bandeau dessous */
-.hero{grid-template-columns:1fr}
-.hero-card.a{min-height:min(640px,72vh);align-items:center}
-.hero-card.a .photo{object-position:70% 50%}
-.hero-card.a.has-photo::after{background:linear-gradient(90deg,rgb(8 6 4 / .78) 0%,rgb(8 6 4 / .35) 45%,rgb(8 6 4 / 0) 70%)}
-.hero-card.b{min-height:300px}
-.hero-card.b .photo{object-position:50% 62%}
-@media (max-width:820px){
-  .hero-card.a{display:block;min-height:0;padding:0;background:#0f0d0b!important}
-  .hero-card.a .photo{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:1/1;object-position:72% 50%}
-  .hero-card.a.has-photo::after{display:none}
-  .hero-card.a .hero-copy{padding:24px 22px 28px;color:#fff;max-width:none}
-  .hero-card.a .hero-copy p{color:rgb(255 255 255 / .82)}
-  .hero-card.a .hero-copy .eyebrow{color:#e5cfa3}
-  .hero-card.a .hero-copy .btn{background:#fff;color:#141210;border-color:#fff}
-  .hero-card.b{min-height:240px}}
-/* réassurance */
-.trust{border-color:var(--line);margin-block:4px 0}
-.trust b{font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.trust span{font-weight:300}
-.trust svg{stroke:var(--gold)}
-/* titres de section centrés */
-section{padding-block:80px 0}
-.sec-head{flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:30px}
-.sec-head>div{display:flex;flex-direction:column;align-items:center;gap:8px}
-.sec-head h2{font-size:clamp(30px,3.6vw,46px);font-style:italic}
-.sec-head h2::after{content:"";display:block;width:44px;height:1px;background:var(--gold);margin:16px auto 0}
-#resultCount{font-size:12px;letter-spacing:.1em}
-/* filtres */
-.chips{justify-content:center;gap:6px}
-.chip{border-radius:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:9px 16px;background:transparent}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-@media (max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto}}
-/* cartes produit */
-.grid{gap:40px 18px}
-.card{gap:8px}
-.card .img{border-radius:0;aspect-ratio:3/4;background:var(--surface)!important}
-.card .img .photo{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.card:hover .img .photo{transform:scale(1.04)}
-.card .img .photo.alt{opacity:0;transition:opacity .5s}
-.card:hover .img .photo.alt{opacity:1}
-.tag{border-radius:0;font-size:10px;letter-spacing:.18em;background:var(--bg);color:var(--ink);padding:5px 9px}
-.tag.sale{background:var(--gold);color:#fff}
-.tag.out{background:var(--ink);color:var(--bg)}
-.card .rating{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:6px}
-.card h4{font-family:var(--display);font-size:18px;line-height:1.25;font-weight:400}
-.price{font-weight:500;letter-spacing:.04em;font-size:14px}
-.price s{font-weight:300}
-.quick .btn{padding:13px;font-size:10.5px}
-.fav{border-radius:50%;background:color-mix(in srgb,var(--bg) 80%,transparent)}
-.sw{width:12px;height:12px}
-/* catégories : défilement horizontal sur téléphone */
-.cat{border-radius:0;aspect-ratio:3/4}
-.cat h3{font-style:italic;font-size:26px}
-.cat span{font-family:var(--body);font-style:normal;letter-spacing:.2em;font-size:10px}
-@media (max-width:820px){.cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}.cat{flex:0 0 62%;scroll-snap-align:start}}
-/* offre */
-.offer{border-radius:0;background:#141210;color:#f3ede3}
-.offer .eyebrow{color:#d9c39a!important;opacity:1!important}
-.offer h2{font-style:italic}
-.offer .big{color:#d9c39a;border-color:rgb(217 195 154 / .3)!important}
-.offer .btn{background:#d9c39a;color:#141210;border-color:#d9c39a}
-.offer .btn:hover{background:transparent;color:#d9c39a}
-/* boutiques, FAQ, maison */
-.store{border-radius:0;background:var(--surface);border-color:transparent;padding:22px}
-.store b{font-style:italic}
-.store .st{border-radius:0;font-size:10px;letter-spacing:.18em}
-.faq details{border-radius:0;border-width:0 0 1px;padding:18px 4px}
-.faq summary{font-family:var(--display);font-size:18px;font-weight:400}
-.faq summary::after{color:var(--gold)}
-.news{border-radius:0;background:var(--surface)}
-.news h3{font-style:italic}
-.facts div{border-top-color:var(--gold)}
-input,select,textarea{border-radius:0}
-footer{background:#141210;color:#e9e0d2;border:0}
-footer h5{color:#d9c39a;letter-spacing:.24em;font-size:11px}
-footer ul{color:#bdb3a6}
-footer .logo small{color:#d9c39a}
-footer .demo-note,footer .legal{color:#9c9285}
-footer .legal{border-color:#2e2a26}
-footer a:hover{color:#fff}
-/* panier */
-.drawer-head h3{font-style:italic}
-.ship-bar{border-radius:0;background:var(--surface);font-size:12.5px}
-.line .thumb{border-radius:0;aspect-ratio:3/4}
-.qty{border-radius:0}
-.toast{border-radius:0;letter-spacing:.04em}
-/* ===== fiche produit ===== */
-.modal-box{border-radius:0}
-.modal-box.wide{width:min(1040px,100%);padding:0;gap:0}
-.pdp{grid-template-columns:1.15fr 1fr;gap:0;align-items:start}
-.pdp .gal{background:var(--surface)}
-.pdp .gal-track .img{border-radius:0;aspect-ratio:4/5}
-.pdp .gal-thumbs{padding:10px;margin:0}
-.gal-thumb{border-radius:0;width:56px;height:70px}
-.pdp-info{padding:36px 34px 28px;display:flex;flex-direction:column;gap:16px;min-width:0}
-.pdp-info h3{font-size:32px!important;font-style:italic;line-height:1.15}
-.pdp-info .price{font-size:20px!important}
-.pdp-info hr{border:0;border-top:1px solid var(--line);margin:2px 0;width:100%}
-.size{border-radius:0;width:48px;height:44px;font-size:13px;font-weight:500}
-.size[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.clr{width:30px;height:30px}
-.perks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--muted)}
-.perks li{display:flex;gap:10px;align-items:center}
-.perks svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.4;flex:0 0 auto}
-.wa-link{font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;color:var(--ink);align-self:flex-start;display:inline-flex;gap:8px;align-items:center}
-.wa-link svg{width:16px;height:16px;fill:#25d366}
-.pdp-close{position:absolute;top:10px;inset-inline-end:10px;z-index:6;width:40px;height:40px;border-radius:50%;border:0;background:color-mix(in srgb,var(--bg) 85%,transparent);font-size:20px;line-height:1;cursor:pointer}
-.pdp-buy{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pdp .gal .fav{inset-inline-end:auto;inset-inline-start:10px;top:10px}
-@media (max-width:760px){
-  .modal:has(.modal-box.wide){padding:0;place-items:stretch}
-  .modal-box.wide{max-height:100vh;height:100%;width:100%;overflow:auto}
-  .pdp{grid-template-columns:1fr}
-  .pdp-info{padding:22px 18px 110px}
-  .pdp-buy{position:fixed;left:0;right:0;bottom:0;background:var(--bg);padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);z-index:7}
-}
-html[dir="rtl"] .hero-copy h1,html[dir="rtl"] .sec-head h2,html[dir="rtl"] .pdp-info h3,html[dir="rtl"] .cat h3,html[dir="rtl"] .faq summary,html[dir="rtl"] .card h4{font-style:normal;font-family:"Amiri",var(--display)}
-html[dir="rtl"] .logo{font-family:var(--display)}
-@media (prefers-reduced-motion:reduce){.card .img .photo{transition:none}}
 </style>
 </head>
 <body>
@@ -499,7 +281,6 @@ html[dir="rtl"] .logo{font-family:var(--display)}
         <a href="#nouveautes" data-filter="Bottines" data-i18n="Bottines">Bottines</a>
         <a href="#nouveautes" data-filter="Baskets" data-i18n="Baskets">Baskets</a>
         <a href="#nouveautes" data-filter="Sandales" data-i18n="Sandales">Sandales</a>
-        <a href="#boutiques" data-i18n="navStores">Boutiques</a>
         <a href="#faq" data-i18n="navFaq">Questions</a>
       </nav>
     </div>
@@ -516,7 +297,6 @@ html[dir="rtl"] .logo{font-family:var(--display)}
     <a href="#nouveautes" data-filter="Bottines" data-i18n="Bottines">Bottines</a>
     <a href="#nouveautes" data-filter="Baskets" data-i18n="Baskets">Baskets</a>
     <a href="#nouveautes" data-filter="Sandales" data-i18n="Sandales">Sandales</a>
-    <a href="#boutiques" data-i18n="navStores">Boutiques</a>
     <a href="#faq" data-i18n="navFaq">Questions</a>
     <a href="#" id="langMobile">عربي</a>
   </nav>
@@ -528,7 +308,7 @@ html[dir="rtl"] .logo{font-family:var(--display)}
 <main>
   <div class="wrap">
     <div class="hero">
-      <div class="hero-card a" data-photo="hero-miss-glamour.jpg">
+      <div class="hero-card a" data-photo="photo-1632793039179-8d97795d20c6">
         <div class="art" data-art="escarpin" data-color="#5b2a4a"></div>
         <div class="hero-copy">
           <div class="eyebrow" data-i18n="heroEyebrow">Nouvelle collection</div>
@@ -537,12 +317,12 @@ html[dir="rtl"] .logo{font-family:var(--display)}
           <a class="btn" href="#nouveautes" data-i18n="discover">Découvrir</a>
         </div>
       </div>
-      <div class="hero-card b" data-photo="images/produit-13-mxcar29j.jpg">
+      <div class="hero-card b" data-photo="photo-1610398752800-146f269dfcc8">
         <div class="art" data-art="bottine" data-color="#8a5a3c"></div>
         <div class="hero-copy">
           <div class="eyebrow" data-i18n="new">Nouveauté</div>
-          <h2 style="font-size:clamp(28px,3.4vw,40px)" data-i18n="heroB">Mini bottines en suédine</h2>
-          <a class="btn ghost" href="?p=13" data-open="13" data-fallback="Bottines" style="margin-top:14px" data-i18n="seeModel">Voir le modèle</a>
+          <h2 style="font-size:clamp(28px,3.4vw,40px)" data-i18n="heroB">Bottines en daim</h2>
+          <a class="btn ghost" href="#nouveautes" data-filter="Bottines" style="margin-top:14px" data-i18n="seeSel">Voir la sélection</a>
         </div>
       </div>
     </div>
@@ -554,20 +334,20 @@ html[dir="rtl"] .logo{font-family:var(--display)}
       <div><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg><b data-i18n="t4">Service WhatsApp</b><span data-i18n="t4s">Réponse tous les jours</span></div>
     </div>
 
+    <section id="categories">
+      <div class="sec-head"><div><div class="eyebrow" data-i18n="catEyebrow">Acheter par catégorie</div><h2 data-i18n="catTitle">Trouvez votre style</h2></div></div>
+      <div class="cats">
+        <button class="cat" data-filter="Escarpins" data-photo="photo-1581101767113-1677fc2beaa8"><div class="art" data-art="escarpin" data-color="#1d1a1e"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Escarpins">Escarpins</span><span data-i18n="c1s">Talons 5 à 9 cm</span></h3></button>
+        <button class="cat" data-filter="Bottines" data-photo="photo-1605733513549-de9b150bd70d"><div class="art" data-art="bottine" data-color="#6b4a3a"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Bottines">Bottines</span><span data-i18n="c2s">Daim &amp; cuir synthétique</span></h3></button>
+        <button class="cat" data-filter="Baskets" data-photo="photo-1544441892-794166f1e3be"><div class="art" data-art="basket" data-color="#f2f0ee"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Baskets">Baskets</span><span data-i18n="c3s">Confort au quotidien</span></h3></button>
+        <button class="cat" data-filter="Mocassins" data-photo="photo-1616406432452-07bc5938759d"><div class="art" data-art="mocassin" data-color="#7a2d32"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Mocassins">Mocassins</span><span data-i18n="c4s">Semelle souple</span></h3></button>
+      </div>
+    </section>
+
     <section id="nouveautes">
       <div class="sec-head"><div><div class="eyebrow" data-i18n="gridEyebrow">La boutique</div><h2 data-i18n="gridTitle">Nouveautés de la saison</h2></div><span class="demo-note" id="resultCount"></span></div>
       <div class="chips" id="chips"></div>
       <div class="grid" id="grid"></div>
-    </section>
-
-    <section id="categories">
-      <div class="sec-head"><div><div class="eyebrow" data-i18n="catEyebrow">Acheter par catégorie</div><h2 data-i18n="catTitle">Trouvez votre style</h2></div></div>
-      <div class="cats">
-        <button class="cat" data-filter="Escarpins" data-photo="photo-1562687848-c1664eff566d"><div class="art" data-art="escarpin" data-color="#1d1a1e"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Escarpins">Escarpins</span><span data-i18n="c1s">Talons 5 à 9 cm</span></h3></button>
-        <button class="cat" data-filter="Bottines" data-photo="photo-1605733513549-de9b150bd70d"><div class="art" data-art="bottine" data-color="#6b4a3a"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Bottines">Bottines</span><span data-i18n="c2s">Daim &amp; cuir synthétique</span></h3></button>
-        <button class="cat" data-filter="Baskets" data-photo="photo-1544441892-794166f1e3be"><div class="art" data-art="basket" data-color="#f2f0ee"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Baskets">Baskets</span><span data-i18n="c3s">Confort au quotidien</span></h3></button>
-        <button class="cat" data-filter="Mocassins" data-photo="photo-1678784973559-43fb10550343"><div class="art" data-art="mocassin" data-color="#7a2d32"></div><h3><span style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0" data-i18n="Mocassins">Mocassins</span><span data-i18n="c4s">Semelle souple</span></h3></button>
-      </div>
     </section>
 
     <section>
@@ -582,18 +362,12 @@ html[dir="rtl"] .logo{font-family:var(--display)}
       </div>
     </section>
 
-    <section id="boutiques">
-      <div class="sec-head"><div><div class="eyebrow" data-i18n="storesEyebrow">Nos points de présence</div><h2 data-i18n="storesTitle">Venez essayer en boutique</h2></div></div>
-      <div class="stores" id="storesList"></div>
-    </section>
-
     <section id="faq">
       <div class="sec-head"><div><div class="eyebrow" data-i18n="faqEyebrow">Questions fréquentes</div><h2 data-i18n="faqTitle">Comment ça marche ?</h2></div></div>
       <div class="faq">
         <details><summary data-i18n="q1">Combien coûte la livraison ?</summary><p data-i18n="a1">La livraison est gratuite partout au Maroc. Comptez 24 à 72 h selon votre ville.</p></details>
         <details><summary data-i18n="q2">Comment je paie ?</summary><p data-i18n="a2">En espèces, au livreur, à la réception de votre colis. Aucun paiement en ligne.</p></details>
         <details><summary data-i18n="q3">Et si la pointure ne va pas ?</summary><p data-i18n="a3">Vous pouvez échanger sous 7 jours. Écrivez-nous sur WhatsApp et nous organisons l'échange.</p></details>
-        <details><summary data-i18n="q5">Quelle pointure choisir ?</summary><p data-i18n="a5">Mesurez votre pied debout, en fin de journée, du talon au bout du plus grand orteil. Entre deux pointures, prenez la plus grande.</p><div class="tbl-wrap size-tbl"></div></details>
         <details><summary data-i18n="q4">Comment ma commande est confirmée ?</summary><p data-i18n="a4">Après votre commande, nous vous contactons par téléphone ou WhatsApp pour confirmer avant l'expédition.</p></details>
       </div>
     </section>
@@ -641,10 +415,6 @@ html[dir="rtl"] .logo{font-family:var(--display)}
       <li><a href="#faq" data-i18n="q1">Combien coûte la livraison ?</a></li>
       <li><a href="#faq" data-i18n="q3">Et si la pointure ne va pas ?</a></li>
       <li><a href="#faq" data-i18n="q2">Comment je paie ?</a></li>
-      <li><a href="#faq" data-i18n="sizeGuide">Guide des pointures</a></li>
-      <li><a href="#" data-legal="ret" data-i18n="lRet">Échanges et retours</a></li>
-      <li><a href="#" data-legal="cgv" data-i18n="lCgv">Conditions de vente</a></li>
-      <li><a href="#" data-legal="priv" data-i18n="lPriv">Confidentialité</a></li>
     </ul></div>
     <div><h5 data-i18n="footStore">Nous contacter</h5><ul id="contactList"></ul></div>
   </div>
@@ -671,8 +441,6 @@ const CONFIG={
   whatsapp:"212661540034", // numéro WhatsApp, chiffres seulement, avec 212
   phone:"06 61 54 00 34",    // numéro affiché
   sheetUrl:"",        // adresse de l'Apps Script Google Sheet (commence par https://script.google.com/...)
-  metaPixel:"",       // identifiant du pixel Meta (Facebook/Instagram), chiffres seulement
-  gaId:"",            // identifiant Google Analytics, ex. "G-XXXXXXX"
   address:"",         // ex. "12 rue ..., Agdal"
   city:"",            // ex. "Rabat"
   hours:"10h30 – 20h00",
@@ -689,7 +457,7 @@ fr:{prev:"Message précédent",next:"Message suivant",menu:"Menu",search:"Recher
 navHome:"Accueil",shoes:"Chaussures",bags:"Sacs",jewels:"Bijoux",navFaq:"Questions",promos:"Promotions",all:"Tout",
 logoSub:"CHAUSSURES POUR FEMME",searchPh:"Rechercher un modèle : escarpins, bottines, baskets…",
 heroEyebrow:"Nouvelle collection",heroTitle:"L'élégance au quotidien",heroText:"Escarpins, bottines, baskets, sandales : toutes vos chaussures, livrées partout au Maroc. Vous payez à la réception.",discover:"Découvrir",
-new:"Nouveauté",heroB:"Mini bottines en suédine",seeSel:"Voir la sélection",seeModel:"Voir le modèle",
+new:"Nouveauté",heroB:"Bottines en daim",seeSel:"Voir la sélection",
 t1:"Livraison gratuite",t1s:"Partout au Maroc, 24–72 h",t2:"Paiement à la livraison",t2s:"Vous payez en espèces",t3:"Échange facile",t3s:"Sous 7 jours",t4:"Service WhatsApp",t4s:"Réponse tous les jours",
 catEyebrow:"Acheter par catégorie",catTitle:"Trouvez votre style",c1s:"Talons 5 à 9 cm",c2s:"Daim & cuir synthétique",c3s:"Confort au quotidien",c4s:"Semelle souple",
 gridEyebrow:"La boutique",gridTitle:"Nouveautés de la saison",
@@ -698,7 +466,6 @@ faqEyebrow:"Questions fréquentes",faqTitle:"Comment ça marche ?",
 q1:"Combien coûte la livraison ?",a1:"La livraison est gratuite partout au Maroc. Comptez 24 à 72 h selon votre ville.",
 q2:"Comment je paie ?",a2:"En espèces, au livreur, à la réception de votre colis. Aucun paiement en ligne.",
 q3:"Et si la pointure ne va pas ?",a3:"Vous pouvez échanger sous 7 jours. Écrivez-nous sur WhatsApp et nous organisons l'échange.",
-q5:"Quelle pointure choisir ?",a5:"Mesurez votre pied debout, en fin de journée, du talon au bout du plus grand orteil. Entre deux pointures, prenez la plus grande.",sizeGuide:"Guide des pointures",footLen:"Longueur du pied",euSize:"Pointure",soldOut:"Épuisé",askWa:"Demander sur WhatsApp",askMsg:"Bonjour Miss Glamour, je suis intéressée par ce modèle :",photos:"photos",
 q4:"Comment ma commande est confirmée ?",a4:"Après votre commande, nous vous contactons par téléphone ou WhatsApp pour confirmer avant l'expédition.",
 aboutEyebrow:"Notre maison",aboutTitle:"Pourquoi Miss Glamour ?",aboutText:"Miss Glamour est une boutique marocaine spécialisée dans la chaussure pour femme. Nous choisissons chaque modèle pour son confort et sa finition, du 36 au 41, et nous livrons dans toutes les villes du Royaume.",
 f1:"frais de livraison",f2:"délai de livraison",f3:"pour échanger",
@@ -713,19 +480,19 @@ addPair:"Ajoutez une 2ᵉ paire et économisez 20 % sur la moins chère.",pairOk
 less:"Retirer un",more:"Ajouter un",remove:"Retirer",subtotal:"Sous-total",discount:"Remise 2ᵉ paire −20 %",shipping:"Livraison",free:"Gratuite",total:"Total",
 order:"Commander · paiement à la livraison",finish:"Finaliser ma commande",toPay:"Total à payer à la livraison :",
 fName:"Nom complet",fTel:"Téléphone",fCity:"Ville",fPick:"Choisir",fArea:"Quartier",fAddr:"Adresse de livraison",confirm:"Confirmer la commande",cancel:"Annuler",
-telErr:"Entrez un numéro marocain valide, par exemple 06 12 34 56 78.",privacy:"Vos informations servent uniquement à livrer et suivre votre commande.",lRet:"Échanges et retours",lCgv:"Conditions de vente",lPriv:"Confidentialité",accept:"En confirmant, vous acceptez nos",buyNow:"Acheter maintenant",
+telErr:"Entrez un numéro marocain valide, par exemple 06 12 34 56 78.",
 thanks:n=>"Merci "+n+" !",orderNo:"Commande n°",
 thanksText:"Votre commande est enregistrée. Nous vous contactons pour confirmer avant l'expédition. Livraison sous 24 à 72 h, paiement à la réception.",
 thanksWa:"Envoyez aussi votre commande sur WhatsApp pour une confirmation plus rapide :",sendWa:"Envoyer sur WhatsApp",back:"Retour à la boutique",
 waTitle:"Écrivez-nous sur WhatsApp",waText:"Une question sur un modèle ou une pointure ? Nous répondons tous les jours.",waOpen:"Ouvrir WhatsApp",
 waHello:"Bonjour Miss Glamour, j'ai une question :",dh:"DH",reviews:"avis",
-Escarpins:"Escarpins",Bottines:"Bottines",Baskets:"Baskets",Mocassins:"Mocassins",Sandales:"Sandales",Mules:"Mules",Ballerines:"Ballerines",Bottes:"Bottes",Sabots:"Sabots","Sandales plates":"Sandales plates & médicales","Sandales soirée":"Sandales de soirée",Sacs:"Sacs",Colliers:"Colliers","Boucles d'oreilles":"Boucles d'oreilles",Bracelets:"Bracelets",
+Escarpins:"Escarpins",Bottines:"Bottines",Baskets:"Baskets",Mocassins:"Mocassins",Sandales:"Sandales",Mules:"Mules",Ballerines:"Ballerines",Sacs:"Sacs",Colliers:"Colliers","Boucles d'oreilles":"Boucles d'oreilles",Bracelets:"Bracelets",
 Promo:"Promo",Nouveau:"Nouveau","Best-seller":"Best-seller",langBtn:"عربي"},
 ar:{prev:"الرسالة السابقة",next:"الرسالة التالية",menu:"القائمة",search:"بحث",cart:"السلة",close:"إغلاق",
 navHome:"الرئيسية",shoes:"أحذية",bags:"حقائب",jewels:"إكسسوارات",navFaq:"أسئلة",promos:"تخفيضات",all:"الكل",
 logoSub:"أحذية نسائية",searchPh:"ابحثي عن موديل: كعب، بوت، رياضي…",
 heroEyebrow:"تشكيلة جديدة",heroTitle:"الأناقة في كل يوم",heroText:"أحذية بكعب، بوت، أحذية رياضية وصنادل: كل أحذيتك مع توصيل لجميع مدن المغرب. الدفع عند الاستلام.",discover:"اكتشفي",
-new:"جديد",heroB:"بوت قصير من السويدين",seeSel:"شاهدي التشكيلة",seeModel:"شاهدي الموديل",
+new:"جديد",heroB:"بوت من الشامواه",seeSel:"شاهدي التشكيلة",
 t1:"توصيل مجاني",t1s:"لجميع مدن المغرب، 24–72 ساعة",t2:"الدفع عند الاستلام",t2s:"تدفعين نقداً",t3:"استبدال سهل",t3s:"خلال 7 أيام",t4:"خدمة واتساب",t4s:"نرد كل يوم",
 catEyebrow:"تسوقي حسب الفئة",catTitle:"اختاري أسلوبك",c1s:"كعب من 5 إلى 9 سم",c2s:"شامواه وجلد صناعي",c3s:"راحة كل يوم",c4s:"نعل مرن",
 gridEyebrow:"المتجر",gridTitle:"جديد الموسم",
@@ -734,7 +501,6 @@ faqEyebrow:"أسئلة متكررة",faqTitle:"كيف يتم الطلب؟",
 q1:"كم ثمن التوصيل؟",a1:"التوصيل مجاني لجميع مدن المغرب، من 24 إلى 72 ساعة حسب مدينتك.",
 q2:"كيف أدفع؟",a2:"نقداً لعامل التوصيل عند استلام الطلب. لا يوجد دفع عبر الإنترنت.",
 q3:"وإذا لم يناسبني المقاس؟",a3:"يمكنك الاستبدال خلال 7 أيام. راسلينا على واتساب ونرتب الاستبدال.",
-q5:"أي مقاس أختار؟",a5:"قيسي قدمك وأنت واقفة في آخر النهار، من الكعب إلى طرف أطول إصبع. إذا كنت بين مقاسين، اختاري الأكبر.",sizeGuide:"دليل المقاسات",footLen:"طول القدم",euSize:"المقاس",soldOut:"نفد",askWa:"اسألي عبر واتساب",askMsg:"السلام عليكم Miss Glamour، أنا مهتمة بهذا الموديل:",photos:"صور",
 q4:"كيف يتم تأكيد طلبي؟",a4:"بعد الطلب، نتصل بك هاتفياً أو عبر واتساب للتأكيد قبل الإرسال.",
 aboutEyebrow:"من نحن",aboutTitle:"لماذا Miss Glamour؟",aboutText:"Miss Glamour متجر مغربي متخصص في الأحذية النسائية. نختار كل موديل لراحته وجودة تشطيبه، من المقاس 36 إلى 41، ونوصل إلى جميع مدن المملكة.",
 f1:"مصاريف التوصيل",f2:"مدة التوصيل",f3:"للاستبدال",
@@ -749,22 +515,21 @@ addPair:"أضيفي زوجاً ثانياً ووفري 20٪ على الأرخص.
 less:"إنقاص",more:"زيادة",remove:"حذف",subtotal:"المجموع الفرعي",discount:"تخفيض الزوج الثاني 20٪",shipping:"التوصيل",free:"مجاني",total:"المجموع",
 order:"اطلبي · الدفع عند الاستلام",finish:"إتمام الطلب",toPay:"المبلغ المطلوب عند الاستلام:",
 fName:"الاسم الكامل",fTel:"الهاتف",fCity:"المدينة",fPick:"اختاري",fArea:"الحي",fAddr:"عنوان التوصيل",confirm:"تأكيد الطلب",cancel:"إلغاء",
-telErr:"أدخلي رقماً مغربياً صحيحاً، مثل 06 12 34 56 78.",privacy:"تُستعمل معلوماتك فقط لتوصيل طلبك وتتبعه.",lRet:"الاستبدال والإرجاع",lCgv:"شروط البيع",lPriv:"السرية",accept:"بالتأكيد، أنت توافقين على",buyNow:"اشتري الآن",
+telErr:"أدخلي رقماً مغربياً صحيحاً، مثل 06 12 34 56 78.",
 thanks:n=>"شكراً "+n+"!",orderNo:"رقم الطلب",
 thanksText:"تم تسجيل طلبك. سنتصل بك للتأكيد قبل الإرسال. التوصيل خلال 24 إلى 72 ساعة، والدفع عند الاستلام.",
 thanksWa:"أرسلي طلبك أيضاً عبر واتساب لتأكيد أسرع:",sendWa:"إرسال عبر واتساب",back:"العودة إلى المتجر",
 waTitle:"راسلينا على واتساب",waText:"عندك سؤال عن موديل أو مقاس؟ نرد عليك كل يوم.",waOpen:"فتح واتساب",
 waHello:"السلام عليكم Miss Glamour، عندي سؤال:",dh:"درهم",reviews:"تقييم",
-Escarpins:"أحذية بكعب",Bottines:"بوت قصير",Baskets:"أحذية رياضية",Mocassins:"موكاسان",Sandales:"صنادل",Mules:"ميول",Ballerines:"بالرينا",Bottes:"بوت طويل",Sabots:"سابو","Sandales plates":"صنادل مسطحة وطبية","Sandales soirée":"صنادل السهرة",Sacs:"حقائب",Colliers:"قلائد","Boucles d'oreilles":"أقراط",Bracelets:"أساور",
+Escarpins:"أحذية بكعب",Bottines:"بوت قصير",Baskets:"أحذية رياضية",Mocassins:"موكاسان",Sandales:"صنادل",Mules:"ميول",Ballerines:"بالرينا",Sacs:"حقائب",Colliers:"قلائد","Boucles d'oreilles":"أقراط",Bracelets:"أساور",
 Promo:"تخفيض",Nouveau:"جديد","Best-seller":"الأكثر مبيعاً",langBtn:"Français"}
 };
 let lang='fr';try{lang=localStorage.getItem('mg_lang')||(navigator.language||'').startsWith('ar')&&'ar'||'fr'}catch(e){}
 const t=k=>(T[lang][k]!==undefined?T[lang][k]:T.fr[k]!==undefined?T.fr[k]:k);
 
 /* ---------- barre promo ---------- */
-let pi=0;const pt=document.getElementById('promoText');
-const promoList=()=>{const b=((CONFIG.home&&CONFIG.home.bar)||[]).map(x=>L(x)).filter(Boolean);return b.length?b:['promo1','promo2','promo3'].map(t)};
-function showPromo(d){const l=promoList();pi=(pi+d+l.length)%l.length;pt.style.opacity=0;setTimeout(()=>{pt.textContent=promoList()[pi]||'';pt.style.opacity=1},200)}
+const PROMOS=['promo1','promo2','promo3'];let pi=0;const pt=document.getElementById('promoText');
+function showPromo(d){pi=(pi+d+PROMOS.length)%PROMOS.length;pt.style.opacity=0;setTimeout(()=>{pt.textContent=t(PROMOS[pi]);pt.style.opacity=1},200)}
 document.getElementById('promoPrev').onclick=()=>showPromo(-1);
 document.getElementById('promoNext').onclick=()=>showPromo(1);
 setInterval(()=>showPromo(1),4500);
@@ -784,7 +549,7 @@ const ART={
 document.querySelectorAll('[data-art]').forEach(el=>el.innerHTML=ART[el.dataset.art](el.dataset.color));
 /* Photos d'exemple (Unsplash, libres de droits) — à remplacer par vos photos */
 const U=(id,w)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=72`;
-const SRC=(id,w)=>/^(https?:|images\/)|\.(jpe?g|png|webp)$/i.test(id)?id:U(id,w);
+const SRC=(id,w)=>/^(https?:|images\/)/.test(id)?id:U(id,w);
 const pic=(id,w)=>id?`<img class="photo" src="${SRC(id,w)}" alt="" loading="lazy" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()">`:'';
 const DEF_ART={chaussures:'escarpin',sacs:'sac',bijoux:'collier'};
 const artOf=p=>(ART[p.art]||ART[DEF_ART[p.cat]]||ART.sac)(p.c||'#5b2a4a');
@@ -800,47 +565,20 @@ let P=[
  {id:5,img:"photo-1770757685173-94df47a52b68",n:{fr:"Sandales à talon brides fines beige",ar:"صندل بكعب وأشرطة رفيعة بلون بيج"},cat:"chaussures",sub:"Sandales",art:"sandale",c:"#d8b8a6",bg:"#f3ece6",p:279,col:["#d8b8a6","#1d1a1e"]},
  {id:6,img:"photo-1573100925118-870b8efc799d",n:{fr:"Escarpins vernis rose talon aiguille",ar:"حذاء بكعب رفيع لامع بلون وردي"},cat:"chaussures",sub:"Escarpins",art:"escarpin",c:"#d99aa6",bg:"#f6ebee",p:369,tag:"Nouveau",col:["#d99aa6","#f7f5f3"]},
  {id:7,img:"photo-1605733160314-4fc7dac4bb16",n:{fr:"Bottines marron zippées à clous",ar:"بوت قصير بني بسحاب ومسامير"},cat:"chaussures",sub:"Bottines",art:"bottine",c:"#8a5a3c",bg:"#f1e8e1",p:449,tag:"Best-seller",col:["#8a5a3c"]},
- {id:8,img:"photo-1590099033615-be195f8d575c",n:{fr:"Sandales à talon nude avec nœud",ar:"صندل بكعب بلون نود مع فيونكة"},cat:"chaussures",sub:"Sandales",art:"sandale",c:"#d8b8a6",bg:"#f3ece6",p:329,old:389,tag:"Promo",col:["#d8b8a6"]},
- {id:9,img:"photo-1554062097-69c634085c6d",n:{fr:"Mules sabots à talon bois",ar:"ميول بكعب خشبي"},cat:"chaussures",sub:"Mules",art:"sandale",c:"#8a5a3c",bg:"#f3ece6",p:259,col:["#8a5a3c","#1d1a1e"]},
- {id:10,img:"photo-1535043934128-cf0b28d52f95",n:{fr:"Escarpins beige texturés",ar:"حذاء بكعب بيج"},cat:"chaussures",sub:"Escarpins",art:"escarpin",c:"#f7f5f3",bg:"#efe9e6",p:359,col:["#f7f5f3","#c0c0c0"]},
- {id:11,img:"photo-1613662632164-7f2b081a5b46",n:{fr:"Mules plates à brides croisées camel",ar:"ميول مسطحة بأشرطة متقاطعة بلون الكاميل"},cat:"chaussures",sub:"Mules",art:"sandale",c:"#c47a3c",bg:"#f2e6e4",p:219,tag:"Nouveau",col:["#c47a3c","#1d1a1e"]},
+ {id:8,img:"photo-1591884807537-0bce39888fe0",n:{fr:"Escarpins bout ouvert cuir marron",ar:"حذاء بكعب مفتوح من الأمام بني"},cat:"chaussures",sub:"Escarpins",art:"escarpin",c:"#8a5a3c",bg:"#f2e9e0",p:339,old:399,tag:"Promo",col:["#8a5a3c","#1d1a1e"]},
+ {id:9,img:"photo-1554062097-69c634085c6d",n:{fr:"Sandales marron à talon carré",ar:"صندل بني بكعب مربع"},cat:"chaussures",sub:"Sandales",art:"sandale",c:"#8a5a3c",bg:"#f3ece6",p:259,col:["#8a5a3c","#1d1a1e"]},
+ {id:10,img:"photo-1581101767113-1677fc2beaa8",n:{fr:"Escarpins blancs bout ouvert",ar:"حذاء بكعب أبيض مفتوح من الأمام"},cat:"chaussures",sub:"Escarpins",art:"escarpin",c:"#f7f5f3",bg:"#efe9e6",p:359,col:["#f7f5f3","#c0c0c0"]},
+ {id:11,img:"photo-1616406432452-07bc5938759d",n:{fr:"Mocassins cuir marron classiques",ar:"موكاسان كلاسيكي من الجلد البني"},cat:"chaussures",sub:"Mocassins",art:"mocassin",c:"#7a4a2c",bg:"#f2e6e4",p:299,col:["#7a4a2c"]},
  {id:12,img:"photo-1605733513549-de9b150bd70d",n:{fr:"Bottines noires bout rond",ar:"بوت قصير أسود بمقدمة دائرية"},cat:"chaussures",sub:"Bottines",art:"bottine",c:"#2a2528",bg:"#e9e3e6",p:449,col:["#2a2528","#6b4a3a"]}
 ];
 const SIZES=[36,37,38,39,40,41];
-const FOOT_CM={35:"22,5",36:"23",37:"23,5",38:"24,5",39:"25",40:"25,5",41:"26,5",42:"27"};
-const sizeTable=()=>`<table class="size-table"><tr><th>${t('euSize')}</th>${Object.keys(FOOT_CM).map(k=>`<td>${k}</td>`).join('')}</tr><tr><th>${t('footLen')}</th>${Object.values(FOOT_CM).map(v=>`<td>${v} cm</td>`).join('')}</tr></table>`;
-const sizesOf=p=>p.sizes&&p.sizes.length?p.sizes:SIZES;
-const isOut=(p,s)=>(p.soldOut||[]).map(Number).includes(Number(s));
-const allOut=p=>p.cat==='chaussures'&&sizesOf(p).every(s=>isOut(p,s));
-const photosOf=p=>[p.img,...(p.imgs||[])].filter(Boolean);
-const FILTERS=[["all","all"],["Escarpins","Escarpins"],["Bottines","Bottines"],["Bottes","Bottes"],["Baskets","Baskets"],["Mocassins","Mocassins"],["Ballerines","Ballerines"],["Sandales","Sandales"],["Sandales plates","Sandales plates"],["Sandales soirée","Sandales soirée"],["Mules","Mules"],["Sabots","Sabots"],["promo","promos"]];
+const FILTERS=[["all","all"],["Escarpins","Escarpins"],["Bottines","Bottines"],["Baskets","Baskets"],["Mocassins","Mocassins"],["Sandales","Sandales"],["Mules","Mules"],["Ballerines","Ballerines"],["promo","promos"]];
 const CITIES=[["Casablanca","الدار البيضاء"],["Rabat","الرباط"],["Salé","سلا"],["Témara","تمارة"],["Kénitra","القنيطرة"],["Marrakech","مراكش"],["Fès","فاس"],["Meknès","مكناس"],["Tanger","طنجة"],["Tétouan","تطوان"],["Agadir","أكادير"],["Oujda","وجدة"],["El Jadida","الجديدة"],["Béni Mellal","بني ملال"],["Safi","آسفي"],["Autre","أخرى"]];
 let filter="all",query="";
 const nm=p=>p.n[lang]||p.n.fr;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dh=v=>v.toLocaleString('fr-MA',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/[  ]/g,' ')+' '+t('dh');
 const dhFr=v=>v.toFixed(2)+' DH';
-
-/* ---------- textes ajoutés (couleurs, favoris, codes promo, boutiques) ---------- */
-Object.assign(T.fr,{color:"Couleur",pickColor:"Choisissez une couleur",favs:"Favoris",favAdd:"Ajouter aux favoris",favDel:"Retirer des favoris",favOn:"Ajouté à vos favoris",favOff:"Retiré de vos favoris",
-promoPh:"Code promo",apply:"Appliquer",codeOk:c=>"Code "+c+" appliqué",codeBad:"Ce code n'existe pas ou n'est plus valable.",codeMin:m=>"Ce code demande un panier d'au moins "+m+" DH.",codeLine:c=>"Code "+c,removeCode:"Retirer le code",
-storesEyebrow:"Nos points de présence",storesTitle:"Venez essayer en boutique",openNow:"Ouvert",soon:"Bientôt",mapLink:"Itinéraire",navStores:"Boutiques",
-recv:"Mode de réception",home:"Livraison à domicile (gratuite)",pickup:p=>"Retrait au point "+p,pickupNote:"Nous vous appelons quand votre commande est prête à retirer."});
-Object.assign(T.ar,{color:"اللون",pickColor:"اختاري اللون",favs:"المفضلة",favAdd:"أضيفي إلى المفضلة",favDel:"احذفي من المفضلة",favOn:"تمت الإضافة إلى المفضلة",favOff:"تم الحذف من المفضلة",
-promoPh:"كود التخفيض",apply:"تطبيق",codeOk:c=>"تم تطبيق الكود "+c,codeBad:"هذا الكود غير موجود أو انتهت صلاحيته.",codeMin:m=>"هذا الكود يتطلب سلة بقيمة "+m+" درهم على الأقل.",codeLine:c=>"الكود "+c,removeCode:"حذف الكود",
-storesEyebrow:"نقاط تواجدنا",storesTitle:"زوري متجرنا وجربي",openNow:"مفتوح",soon:"قريباً",mapLink:"الاتجاه",navStores:"متاجرنا",
-recv:"طريقة الاستلام",home:"توصيل إلى المنزل (مجاني)",pickup:p=>"الاستلام من نقطة "+p,pickupNote:"سنتصل بك عندما يكون طلبك جاهزاً للاستلام."});
-
-/* valeurs par défaut des réglages modifiables dans l'admin */
-CONFIG.home=CONFIG.home||{};
-CONFIG.promoCodes=CONFIG.promoCodes||[];
-CONFIG.stores=CONFIG.stores||[
- {city:{fr:"Rabat",ar:"الرباط"},status:"open",address:"Mall Ait Baha, Avenue Hassan II",hours:"",map:"https://www.google.com/maps/search/?api=1&query=Mall%20Ait%20Baha%2C%20Avenue%20Hassan%20II%2C%20Rabat"},
- {city:{fr:"Salé",ar:"سلا"},status:"open",address:"Avenue Moulay Rachid, Hay Al Amal",hours:"",map:"https://www.google.com/maps/search/?api=1&query=Avenue%20Moulay%20Rachid%2C%20Hay%20Al%20Amal%2C%20Sal%C3%A9"},
- {city:{fr:"Casablanca",ar:"الدار البيضاء"},status:"soon"},
- {city:{fr:"Marrakech",ar:"مراكش"},status:"soon"},
- {city:{fr:"Tanger",ar:"طنجة"},status:"soon"}];
-const L=o=>o?(typeof o==='string'?o:(o[lang]||o.fr||'')):'';
 
 /* ---------- langue ---------- */
 function applyLang(){
@@ -849,64 +587,42 @@ function applyLang(){
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=t(el.dataset.i18nPh));
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
   document.getElementById('lang').textContent=t('langBtn');document.getElementById('langMobile').textContent=t('langBtn');
-  applyHome();pi=Math.min(pi,promoList().length-1);pt.textContent=promoList()[pi];
-  renderChips();render();updateCart();renderContact();renderStores();
-  document.querySelectorAll('.size-tbl').forEach(el=>el.innerHTML=sizeTable());
+  pt.textContent=t(PROMOS[pi]);
+  renderChips();render();updateCart();renderContact();
 }
 function toggleLang(e){if(e)e.preventDefault();lang=lang==='ar'?'fr':'ar';try{localStorage.setItem('mg_lang',lang)}catch(err){}applyLang();document.getElementById('mobileNav').hidden=true}
 document.getElementById('lang').onclick=toggleLang;document.getElementById('langMobile').onclick=toggleLang;
 
-/* ---------- accueil modifiable ---------- */
-function applyHome(){
-  const h=CONFIG.home||{};
-  const set=(sel,val)=>{const el=document.querySelector(sel);if(el&&L(val))el.textContent=L(val)};
-  set('.hero-card.a h1',h.title);set('.hero-card.a p',h.text);
-  const card=document.querySelector('.hero-card.a');
-  if(h.img&&card.dataset.photo!==h.img){card.dataset.photo=h.img;card.classList.remove('has-photo');card.querySelector('img.photo')?.remove();card.insertAdjacentHTML('afterbegin',pic(h.img,1400))}
-}
-
-/* ---------- favoris ---------- */
-let favs=[];try{favs=JSON.parse(localStorage.getItem('mg_favs')||'[]')}catch(e){}
-const isFav=id=>favs.includes(id);
-function toggleFav(id){favs=isFav(id)?favs.filter(x=>x!==id):[...favs,id];try{localStorage.setItem('mg_favs',JSON.stringify(favs))}catch(e){}
-  toast(t(isFav(id)?'favOn':'favOff'));renderChips();if(filter==='fav'&&!favs.length)filter='all';render();
-  document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',isFav(id));b.setAttribute('aria-label',t(isFav(id)?'favDel':'favAdd'))})}
-const heart=id=>`<button class="fav" data-fav="${id}" aria-pressed="${isFav(id)}" aria-label="${t(isFav(id)?'favDel':'favAdd')}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.5 6.6 4.5c2.1 0 3.4 1.2 5.4 3.3 2-2.1 3.3-3.3 5.4-3.3 3.6 0 5.4 3.7 3.8 6.9C19 15.6 12 20 12 20z"/></svg></button>`;
-
 /* ---------- filtres et grille ---------- */
 const chips=document.getElementById('chips');
-function renderChips(){
-  const ok=FILTERS.filter(([k])=>k==='all'||(k==='promo'?P.some(p=>p.old&&!p.hidden):P.some(p=>p.sub===k&&!p.hidden)));
-  if(favs.length)ok.push(['fav','favs']);
-  chips.innerHTML=ok.map(([k,l])=>`<button class="chip" data-chip="${k}" aria-pressed="${k===filter}">${k==='fav'?'♥ ':''}${t(l)}${k==='fav'?' ('+favs.length+')':''}</button>`).join('')}
+function renderChips(){chips.innerHTML=FILTERS.filter(([k])=>k==='all'||(k==='promo'?P.some(p=>p.old&&!p.hidden):P.some(p=>p.sub===k&&!p.hidden))).map(([k,l])=>`<button class="chip" data-chip="${k}" aria-pressed="${k===filter}">${t(l)}</button>`).join('')}
 chips.onclick=e=>{const b=e.target.closest('[data-chip]');if(b)setFilter(b.dataset.chip,false)};
 function setFilter(f,scroll=true){filter=f;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.chip===f));render();if(scroll)document.getElementById('nouveautes').scrollIntoView({behavior:'smooth'})}
 document.querySelectorAll('[data-filter]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setFilter(a.dataset.filter);document.getElementById('mobileNav').hidden=true}));
 function match(p){
   if(p.hidden)return false;
-  if(query&&!(p.n.fr+' '+p.n.ar+' '+p.sub+' '+t(p.sub)+' '+(p.colors||[]).map(c=>c.name?.fr+' '+c.name?.ar).join(' ')).toLowerCase().includes(query))return false;
-  if(filter==='all')return true;if(filter==='promo')return !!p.old;if(filter==='fav')return isFav(p.id);
+  if(query&&!(p.n.fr+' '+p.n.ar+' '+p.sub+' '+t(p.sub)).toLowerCase().includes(query))return false;
+  if(filter==='all')return true;if(filter==='promo')return !!p.old;
   return p.cat===filter||p.sub===filter;
 }
-const swatchesOf=p=>(p.colors&&p.colors.length?p.colors.map(c=>c.hex):(p.col||[]));
 function render(){
   const list=P.filter(match);
   document.getElementById('resultCount').textContent=t('items')(list.length);
   document.getElementById('grid').innerHTML=list.length?list.map(p=>`
    <article class="card">
      <div class="img" style="background:${bgOf(p)}">
-       ${pic(p.img,700)}${photosOf(p)[1]?`<img class="photo alt" src="${SRC(photosOf(p)[1],700)}" alt="" loading="lazy" onerror="this.remove()">`:''}
-       ${allOut(p)?`<span class="tag out">${t('soldOut')}</span>`:p.tag?`<span class="tag ${p.old?'sale':''}">${p.old?'−'+Math.round((1-p.p/p.old)*100)+' %':t(p.tag)}</span>`:''}${photosOf(p).length>1?`<span class="more-ph">${photosOf(p).length} ${t('photos')}</span>`:''}
-       ${artOf(p)}${heart(p.id)}
+       ${pic(p.img,700)}
+       ${p.tag?`<span class="tag ${p.old?'sale':''}">${p.old?'−'+Math.round((1-p.p/p.old)*100)+' %':t(p.tag)}</span>`:''}
+       ${artOf(p)}
        <div class="quick"><button class="btn" data-view="${p.id}">${t('choose')}</button></div>
      </div>
      <div class="rating">${t(p.sub)}</div>
      <h4><a href="#" data-view="${p.id}">${esc(nm(p))}</a></h4>
      <div class="price">${dh(p.p)} ${p.old?`<s>${dh(p.old)}</s>`:''}</div>
-     <div class="swatches">${swatchesOf(p).map(c=>`<span class="sw" style="background:${esc(c)}"></span>`).join('')}</div>
+     <div class="swatches">${(p.col||[]).map(c=>`<span class="sw" style="background:${c}"></span>`).join('')}</div>
    </article>`).join(''):`<p class="empty" style="grid-column:1/-1">${t('none')}</p>`;
 }
-document.getElementById('grid').addEventListener('click',e=>{const f=e.target.closest('[data-fav]');if(f){e.preventDefault();toggleFav(+f.dataset.fav);return}const v=e.target.closest('[data-view]');if(v){e.preventDefault();openProduct(+v.dataset.view)}});
+document.getElementById('grid').addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v){e.preventDefault();openProduct(+v.dataset.view)}});
 
 document.getElementById('searchBtn').onclick=()=>{const r=document.getElementById('searchRow');r.hidden=!r.hidden;if(!r.hidden)document.getElementById('searchInput').focus()};
 document.getElementById('searchInput').oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
@@ -914,60 +630,31 @@ document.getElementById('burger').onclick=()=>{const m=document.getElementById('
 
 /* ---------- fenêtres ---------- */
 const modal=document.getElementById('modal'),box=document.getElementById('modalBox');
-function openModal(html,cls){box.className='modal-box'+(cls?' '+cls:'');box.innerHTML=html;modal.hidden=false;box.scrollTop=0}
-function closeModal(){modal.hidden=true;try{if(location.search.includes('p='))history.replaceState(null,'',location.pathname)}catch(e){}}
+function openModal(html){box.innerHTML=html;modal.hidden=false}
+function closeModal(){modal.hidden=true}
 modal.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeCart()}});
 function openProduct(id){
-  const p=P.find(x=>x.id===id);if(!p)return;const shoe=p.cat==='chaussures';let size=null,color=null;
-  const colors=(p.colors||[]).filter(c=>c&&c.hex);
-  const ph=[...photosOf(p)];colors.forEach(c=>{if(c.img&&!ph.includes(c.img))ph.push(c.img)});
-  const out=allOut(p);track('view',p);
-  openModal(`<button class="pdp-close" data-close aria-label="${t('close')}">✕</button><div class="pdp"><div class="gal" style="position:relative"><div class="gal-track" id="galTrack">${(ph.length?ph:['']).map(im=>`<div class="img" style="background:${bgOf(p)}">${pic(im,900)}${artOf(p)}</div>`).join('')}</div>${heart(p.id)}${ph.length>1?`<div class="gal-thumbs">${ph.map((im,i)=>`<button class="gal-thumb" data-i="${i}" aria-current="${i===0}" aria-label="Photo ${i+1}"><img src="${SRC(im,160)}" alt=""></button>`).join('')}</div>`:''}</div>
-   <div class="pdp-info">
-    <div class="eyebrow">${t(p.sub)}</div><h3>${esc(nm(p))}</h3>
-    <div class="price">${dh(p.p)} ${p.old?`<s>${dh(p.old)}</s>`:''}</div><hr>
-    ${colors.length?`<div><div class="eyebrow" style="margin-bottom:6px">${t('color')} : <span id="colorName" style="text-transform:none;letter-spacing:0;color:var(--ink)"></span></div><div class="colors" id="colors">${colors.map((c,i)=>`<button class="clr" data-c="${i}" aria-pressed="false" aria-label="${esc(L(c.name))}" title="${esc(L(c.name))}" style="--c:${esc(c.hex)}"></button>`).join('')}</div></div>`:''}
-    ${shoe?`<div><div class="eyebrow" style="margin-bottom:6px">${t('size')}</div><div class="sizes" id="sizes">${sizesOf(p).map(s=>`<button class="size" data-s="${s}" aria-pressed="false" ${isOut(p,s)?'disabled':''}>${s}</button>`).join('')}</div><details class="size-guide" style="margin-top:8px"><summary>${t('sizeGuide')}</summary><div class="tbl-wrap">${sizeTable()}</div></details></div>`:''}
-    <div class="pdp-buy"><button class="btn" id="addBtn" ${out?'disabled':''} style="${out?'grid-column:1/-1':''}">${out?t('soldOut'):t('addCart')}</button>${out?'':`<button class="btn ghost" id="buyNow">${t('buyNow')}</button>`}</div>
-    <hr>
-    <ul class="perks">
-      <li><svg viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>${t('t1')} · ${t('t1s')}</li>
-      <li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>${t('t2')}</li>
-      <li><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.3M4 4v4h4"/></svg>${t('t3')} · ${t('t3s')}${shoe?' · '+t('pdpShoe').replace(/^ · /,''):''}</li>
-    </ul>
-    ${CONFIG.whatsapp?`<a class="wa-link" id="askWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>${t('askWa')}</a>`:''}
-   </div></div>`,'wide');
-  const tr=document.getElementById('galTrack'),thumbs=box.querySelectorAll('.gal-thumb');
-  const goTo=i=>{if(tr.children[i])tr.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
-  thumbs.forEach(b=>b.onclick=()=>goTo(+b.dataset.i));
-  if(thumbs.length)tr.addEventListener('scroll',()=>{const i=Math.round(Math.abs(tr.scrollLeft)/tr.clientWidth);thumbs.forEach((b,j)=>b.setAttribute('aria-current',j===i))},{passive:true});
-  box.querySelector('.gal .fav').onclick=e=>{e.preventDefault();toggleFav(p.id)};
-  try{history.replaceState(null,'','?p='+p.id)}catch(e){}
-  const ask=document.getElementById('askWa');
-  const setAsk=()=>{if(ask)ask.href=waLink(t('askMsg')+' '+p.n.fr+(color!==null?' – '+(colors[color].name?.fr||''):'')+' – '+dhFr(p.p)+'\n'+productUrl(p))};setAsk();
-  const cl=document.getElementById('colors');
-  if(cl){const pick=i=>{color=i;cl.querySelectorAll('.clr').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.c===i));document.getElementById('colorName').textContent=L(colors[i].name);if(colors[i].img)goTo(ph.indexOf(colors[i].img));setAsk()};
-    cl.onclick=e=>{const b=e.target.closest('.clr');if(b)pick(+b.dataset.c)};if(colors.length===1)pick(0)}
+  const p=P.find(x=>x.id===id);const shoe=p.cat==='chaussures';let size=null;
+  openModal(`<div class="pdp"><div class="img" style="background:${bgOf(p)};position:relative;overflow:hidden">${pic(p.img,900)}${artOf(p)}</div>
+   <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+    <div class="eyebrow">${t(p.sub)}</div><h3 style="font-size:26px">${esc(nm(p))}</h3>
+    <div class="price" style="font-size:18px">${dh(p.p)} ${p.old?`<s>${dh(p.old)}</s>`:''}</div>
+    ${shoe?`<div><div class="eyebrow" style="margin-bottom:6px">${t('size')}</div><div class="sizes" id="sizes">${(p.sizes&&p.sizes.length?p.sizes:SIZES).map(s=>`<button class="size" data-s="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>`:''}
+    <button class="btn full" id="addBtn">${t('addCart')}</button>
+    <p class="demo-note" style="margin:0">${t('pdpNote')}${shoe?t('pdpShoe'):''}</p>
+    <button class="btn ghost full" data-close>${t('keepShop')}</button>
+   </div></div>`);
   const sz=document.getElementById('sizes');
-  if(sz)sz.onclick=e=>{const b=e.target.closest('.size');if(!b||b.disabled)return;size=b.dataset.s;sz.querySelectorAll('.size').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-  const ready=()=>{if(out)return false;if(colors.length&&color===null){toast(t('pickColor'));return false}if(shoe&&!size){toast(t('pickSize'));return false}return true};
-  document.getElementById('addBtn').onclick=()=>{if(!ready())return;addToCart(p,size,color);closeModal();openCart()};
-  const bn=document.getElementById('buyNow');if(bn)bn.onclick=()=>{if(!ready())return;addToCart(p,size,color,true);closeModal();checkout()};
+  if(sz)sz.onclick=e=>{const b=e.target.closest('.size');if(!b)return;size=b.dataset.s;sz.querySelectorAll('.size').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  document.getElementById('addBtn').onclick=()=>{if(shoe&&!size){toast(t('pickSize'));return}addToCart(p,size);closeModal();openCart()};
 }
 
 /* ---------- panier ---------- */
 let cart=[];
 try{cart=JSON.parse(localStorage.getItem('missglamour_cart')||'[]').filter(l=>P.some(p=>p.id===l.id))}catch(e){cart=[]}
-let promo='';try{promo=localStorage.getItem('mg_code')||''}catch(e){}
-function save(){try{localStorage.setItem('missglamour_cart',JSON.stringify(cart));localStorage.setItem('mg_code',promo)}catch(e){}}
-const colorOf=(p,l)=>l.color!=null&&p.colors&&p.colors[l.color]?p.colors[l.color]:null;
-function addToCart(p,size,color,silent){const key=p.id+'-'+(size||'u')+'-'+(color==null?'x':color);const l=cart.find(x=>x.key===key);if(l)l.q++;else cart.push({key,id:p.id,size,color,q:1});save();updateCart();if(!silent)toast(t('added'));track('add',p)}
-function findCode(c){
-  c=String(c||'').trim().toUpperCase();if(!c)return null;
-  const today=new Date();today.setHours(0,0,0,0);
-  return (CONFIG.promoCodes||[]).find(x=>x&&x.active!==false&&String(x.code||'').toUpperCase()===c&&(!x.until||new Date(x.until+'T23:59:59')>=today))||null;
-}
+function save(){try{localStorage.setItem('missglamour_cart',JSON.stringify(cart))}catch(e){}}
+function addToCart(p,size){const key=p.id+'-'+(size||'u');const l=cart.find(x=>x.key===key);if(l)l.q++;else cart.push({key,id:p.id,size,q:1});save();updateCart();toast(t('added'))}
 function totals(){
   let sub=0;const shoeUnits=[];
   cart.forEach(l=>{const p=P.find(x=>x.id===l.id);sub+=p.p*l.q;if(p.cat==='chaussures')for(let i=0;i<l.q;i++)shoeUnits.push(p.p)});
@@ -975,34 +662,23 @@ function totals(){
   // −20 % sur une paire sur deux, en commençant par les moins chères
   const pairs=Math.floor(shoeUnits.length/2);for(let i=0;i<pairs;i++)disc+=shoeUnits[i]*0.2;
   disc=Math.round(disc*100)/100;
-  const after=sub-disc;let codeDisc=0,code=null,codeErr='';
-  if(promo){code=findCode(promo);
-    if(!code)codeErr=t('codeBad');
-    else if(code.min&&after<Number(code.min)){codeErr=t('codeMin')(code.min);code=null}
-    else codeDisc=code.type==='amount'?Math.min(Number(code.value)||0,after):Math.round(after*(Number(code.value)||0))/100;}
-  codeDisc=Math.round(codeDisc*100)/100;
-  return{sub,disc,code:code?String(code.code).toUpperCase():'',codeDisc,codeErr,total:Math.round((after-codeDisc)*100)/100,count:cart.reduce((a,l)=>a+l.q,0),shoes:shoeUnits.length};
+  return{sub,disc,total:Math.round((sub-disc)*100)/100,count:cart.reduce((a,l)=>a+l.q,0),shoes:shoeUnits.length};
 }
 function updateCart(){
   const tt=totals(),cc=document.getElementById('cartCount');cc.textContent=tt.count;cc.hidden=!tt.count;
   const body=document.getElementById('cartBody'),foot=document.getElementById('cartFoot');
   if(!cart.length){body.innerHTML=`<div class="empty"><p>${t('empty')}</p><button class="btn" id="goShop">${t('goShop')}</button></div>`;foot.innerHTML=`<div class="row total"><span>${t('subtotal')}</span><span>${dh(0)}</span></div>`;document.getElementById('goShop').onclick=()=>{closeCart();setFilter('all')};return}
-  body.innerHTML=`<div class="ship-bar">${tt.shoes%2===1?t('addPair'):tt.disc?t('pairOk'):t('shipOk')}</div>`+cart.map(l=>{const p=P.find(x=>x.id===l.id),c=colorOf(p,l);return`
-   <div class="line"><div class="thumb" style="background:${bgOf(p)};position:relative;overflow:hidden">${pic((c&&c.img)||p.img,200)}${artOf(p)}</div>
-    <div style="min-width:0"><h4>${esc(nm(p))}</h4><small>${c?esc(L(c.name))+' · ':''}${l.size?t('size')+' '+l.size+' · ':''}${dh(p.p)}</small><br>
+  body.innerHTML=`<div class="ship-bar">${tt.shoes%2===1?t('addPair'):tt.disc?t('pairOk'):t('shipOk')}</div>`+cart.map(l=>{const p=P.find(x=>x.id===l.id);return`
+   <div class="line"><div class="thumb" style="background:${bgOf(p)};position:relative;overflow:hidden">${pic(p.img,200)}${artOf(p)}</div>
+    <div style="min-width:0"><h4>${esc(nm(p))}</h4><small>${l.size?t('size')+' '+l.size+' · ':''}${dh(p.p)}</small><br>
      <div class="qty"><button data-dec="${l.key}" aria-label="${t('less')}">−</button><span>${l.q}</span><button data-inc="${l.key}" aria-label="${t('more')}">+</button></div></div>
     <button class="rm" data-rm="${l.key}">${t('remove')}</button></div>`}).join('');
-  const hasCodes=(CONFIG.promoCodes||[]).some(x=>x&&x.active!==false&&x.code);
   foot.innerHTML=`<div class="row"><span>${t('subtotal')}</span><span>${dh(tt.sub)}</span></div>
    ${tt.disc?`<div class="row disc"><span>${t('discount')}</span><span>−${dh(tt.disc)}</span></div>`:''}
-   ${tt.code?`<div class="row disc"><span>${t('codeLine')(esc(tt.code))} <button class="rm" id="rmCode">${t('removeCode')}</button></span><span>−${dh(tt.codeDisc)}</span></div>`:''}
-   ${hasCodes&&!tt.code?`<form class="code-form" id="codeForm"><input id="codeInput" placeholder="${t('promoPh')}" value="${esc(promo)}" autocomplete="off" aria-label="${t('promoPh')}"><button class="btn ghost" type="submit">${t('apply')}</button></form>${tt.codeErr?`<div class="err">${tt.codeErr}</div>`:''}`:''}
    <div class="row"><span>${t('shipping')}</span><span>${t('free')}</span></div>
    <div class="row total"><span>${t('total')}</span><span>${dh(tt.total)}</span></div>
    <button class="btn full" id="checkout">${t('order')}</button>`;
   document.getElementById('checkout').onclick=checkout;
-  const cf=document.getElementById('codeForm');if(cf)cf.onsubmit=e=>{e.preventDefault();promo=document.getElementById('codeInput').value.trim().toUpperCase();save();updateCart();const t2=totals();if(t2.code)toast(t('codeOk')(t2.code))};
-  const rc=document.getElementById('rmCode');if(rc)rc.onclick=()=>{promo='';save();updateCart()};
 }
 document.getElementById('cartBody').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const k=b.dataset.inc||b.dataset.dec||b.dataset.rm;if(!k)return;const l=cart.find(x=>x.key===k);if(!l)return;
@@ -1011,36 +687,6 @@ const drawer=document.getElementById('drawer'),scrim=document.getElementById('sc
 function openCart(){drawer.classList.add('on');scrim.classList.add('on')}
 function closeCart(){drawer.classList.remove('on');scrim.classList.remove('on')}
 document.getElementById('cartBtn').onclick=openCart;document.getElementById('closeCart').onclick=closeCart;scrim.onclick=closeCart;
-
-const productUrl=p=>location.origin+location.pathname+'?p='+p.id;
-/* ---------- statistiques : pixel Meta et Google Analytics (activés depuis l'admin) ---------- */
-function loadTracking(){
-  if(CONFIG.metaPixel&&!window.fbq){
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init',String(CONFIG.metaPixel).replace(/\D/g,''));fbq('track','PageView');
-  }
-  if(CONFIG.gaId&&!window.gtag){
-    const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(CONFIG.gaId);document.head.appendChild(sc);
-    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',CONFIG.gaId);
-  }
-}
-function track(ev,p,extra){
-  try{
-    const item=p?{item_id:String(p.id),item_name:p.n.fr,price:p.p}:null;
-    if(window.fbq){
-      if(ev==='view')fbq('track','ViewContent',{content_ids:[String(p.id)],content_name:p.n.fr,content_type:'product',value:p.p,currency:'MAD'});
-      if(ev==='add')fbq('track','AddToCart',{content_ids:[String(p.id)],content_name:p.n.fr,content_type:'product',value:p.p,currency:'MAD'});
-      if(ev==='checkout')fbq('track','InitiateCheckout',{value:extra.value,currency:'MAD',num_items:extra.count});
-      if(ev==='order')fbq('track','Purchase',{value:extra.value,currency:'MAD',num_items:extra.count});
-    }
-    if(window.gtag){
-      if(ev==='view')gtag('event','view_item',{currency:'MAD',value:p.p,items:[item]});
-      if(ev==='add')gtag('event','add_to_cart',{currency:'MAD',value:p.p,items:[item]});
-      if(ev==='checkout')gtag('event','begin_checkout',{currency:'MAD',value:extra.value});
-      if(ev==='order')gtag('event','purchase',{transaction_id:extra.id,currency:'MAD',value:extra.value,coupon:extra.code||undefined});
-    }
-  }catch(e){}
-}
 
 /* ---------- envoi vers Google Sheet ---------- */
 function sendToSheet(data){
@@ -1051,118 +697,36 @@ const waLink=msg=>CONFIG.whatsapp?`https://wa.me/${CONFIG.whatsapp.replace(/\D/g
 function orderId(){const d=new Date(),p=n=>String(n).padStart(2,'0');return 'MG-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
 
 /* ---------- commande ---------- */
-const openStores=()=>(CONFIG.stores||[]).filter(s=>s&&s.status==='open'&&L(s.city));
 function checkout(){
-  closeCart();const tt=totals();track('checkout',null,{value:tt.total,count:tt.count});
-  const pts=openStores();
+  closeCart();const tt=totals();
   openModal(`<h3>${t('finish')}</h3><p class="demo-note" style="margin:0">${t('toPay')} <b style="color:var(--ink)">${dh(tt.total)}</b></p>
   <form id="orderForm" class="form-grid" novalidate>
-   ${pts.length?`<fieldset class="span recv"><legend>${t('recv')}</legend>
-     <label class="opt"><input type="radio" name="o_mode" value="home" checked> ${t('home')}</label>
-     ${pts.map((s,i)=>`<label class="opt"><input type="radio" name="o_mode" value="${i}"> ${esc(t('pickup')(L(s.city)))}${s.address?` <small>(${esc(s.address)})</small>`:''}</label>`).join('')}
-   </fieldset>`:''}
    <label>${t('fName')}<input id="o_name" required autocomplete="name"></label>
    <label>${t('fTel')}<input id="o_tel" required type="tel" inputmode="tel" autocomplete="tel" placeholder="06 __ __ __ __" dir="ltr"></label>
-   <label class="home-only">${t('fCity')}<select id="o_city" required><option value="">${t('fPick')}</option>${CITIES.map(([fr,ar])=>`<option value="${fr}">${lang==='ar'?ar:fr}</option>`).join('')}</select></label>
-   <label class="home-only">${t('fArea')}<input id="o_area"></label>
-   <label class="span home-only">${t('fAddr')}<textarea id="o_addr" rows="2" required></textarea></label>
-   <p class="demo-note span pick-only" hidden style="margin:0">${t('pickupNote')}</p>
-   <p class="demo-note span" style="margin:0">${t('privacy')} ${t('accept')} <a href="#" data-legal="cgv" style="text-decoration:underline">${t('lCgv').toLowerCase()}</a>.</p>
+   <label>${t('fCity')}<select id="o_city" required><option value="">${t('fPick')}</option>${CITIES.map(([fr,ar])=>`<option value="${fr}">${lang==='ar'?ar:fr}</option>`).join('')}</select></label>
+   <label>${t('fArea')}<input id="o_area"></label>
+   <label class="span">${t('fAddr')}<textarea id="o_addr" rows="2" required></textarea></label>
    <p class="err span" id="o_err" hidden></p>
    <div class="span" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" style="flex:1 1 200px">${t('confirm')}</button><button class="btn ghost" type="button" data-close style="flex:1 1 140px">${t('cancel')}</button></div>
   </form>`);
-  const form=document.getElementById('orderForm');
-  const mode=()=>{const r=form.querySelector('input[name="o_mode"]:checked');return r?r.value:'home'};
-  form.addEventListener('change',e=>{if(e.target.name==='o_mode'){const home=mode()==='home';form.querySelectorAll('.home-only').forEach(x=>x.hidden=!home);form.querySelectorAll('.pick-only').forEach(x=>x.hidden=home)}});
-  form.onsubmit=e=>{
+  document.getElementById('orderForm').onsubmit=e=>{
     e.preventDefault();
     const v=id=>document.getElementById(id).value.trim();const err=document.getElementById('o_err');
-    const tel=v('o_tel').replace(/[\s.\-]/g,'');const m=mode(),home=m==='home',pt2=home?null:pts[+m];
-    if(!v('o_name')||(home&&(!v('o_city')||!v('o_addr')))){err.textContent=lang==='ar'?'املئي جميع الحقول المطلوبة.':'Remplissez tous les champs obligatoires.';err.hidden=false;return}
+    const tel=v('o_tel').replace(/[\s.\-]/g,'');
+    if(!v('o_name')||!v('o_city')||!v('o_addr')){err.textContent=lang==='ar'?'املئي جميع الحقول المطلوبة.':'Remplissez tous les champs obligatoires.';err.hidden=false;return}
     if(!/^(\+212|00212|0)[5-7]\d{8}$/.test(tel)){err.textContent=t('telErr');err.hidden=false;return}
     const id=orderId(),now=totals();
-    const lines=cart.map(l=>{const p=P.find(x=>x.id===l.id),c=colorOf(p,l);return `${l.q} × ${p.n.fr}${c?' – '+(c.name?.fr||''):''}${l.size?' (pointure '+l.size+')':''} – ${dhFr(p.p*l.q)}`});
-    const recv=home?'Livraison à domicile':'Retrait '+(pt2.city.fr||L(pt2.city));
-    const data={type:'commande',id,name:v('o_name'),tel,city:home?v('o_city'):(pt2.city.fr||L(pt2.city)),area:home?v('o_area'):'',addr:home?v('o_addr'):('Retrait au point '+(pt2.city.fr||'')+(pt2.address?' – '+pt2.address:'')),
-      items:lines.join(' | '),count:now.count,sub:now.sub,disc:now.disc,code:now.code,codeDisc:now.codeDisc,total:now.total,mode:recv,lang};
-    const msg=`Bonjour Miss Glamour, voici ma commande ${id} :\n${lines.map(x=>'• '+x).join('\n')}\n${now.disc?'Remise 2e paire : −'+dhFr(now.disc)+'\n':''}${now.code?'Code '+now.code+' : −'+dhFr(now.codeDisc)+'\n':''}Total à payer ${home?'à la livraison':'au retrait'} : ${dhFr(now.total)}\n\nNom : ${data.name}\nTéléphone : ${tel}\n${home?`Ville : ${data.city}${data.area?' – '+data.area:''}\nAdresse : ${data.addr}`:`Mode : ${recv}`}`;
+    const lines=cart.map(l=>{const p=P.find(x=>x.id===l.id);return `${l.q} × ${p.n.fr}${l.size?' (pointure '+l.size+')':''} – ${dhFr(p.p*l.q)}`});
+    const data={type:'commande',id,name:v('o_name'),tel,city:v('o_city'),area:v('o_area'),addr:v('o_addr'),items:lines.join(' | '),count:now.count,sub:now.sub,disc:now.disc,total:now.total,lang};
+    const msg=`Bonjour Miss Glamour, voici ma commande ${id} :\n${lines.map(x=>'• '+x).join('\n')}\n${now.disc?'Remise 2e paire : −'+dhFr(now.disc)+'\n':''}Total à payer à la livraison : ${dhFr(now.total)}\n\nNom : ${data.name}\nTéléphone : ${tel}\nVille : ${data.city}${data.area?' – '+data.area:''}\nAdresse : ${data.addr}`;
     const link=waLink(msg);
-    sendToSheet(data);track('order',null,{id,value:now.total,count:now.count,code:now.code});
+    sendToSheet(data);
     if(link){try{window.open(link,'_blank','noopener')}catch(x){}}
-    cart=[];promo='';save();updateCart();
-    openModal(`<h3>${esc(t('thanks')(data.name.split(' ')[0]))}</h3><div class="order-id">${t('orderNo')} <b>${id}</b></div><p style="margin:0">${home?t('thanksText'):t('pickupNote')}</p>
+    cart=[];save();updateCart();
+    openModal(`<h3>${esc(t('thanks')(data.name.split(' ')[0]))}</h3><div class="order-id">${t('orderNo')} <b>${id}</b></div><p style="margin:0">${t('thanksText')}</p>
       ${link?`<p class="demo-note" style="margin:0">${t('thanksWa')}</p><a class="btn wa-btn" href="${link}" target="_blank" rel="noopener">${t('sendWa')}</a>`:''}
       <button class="btn ghost" data-close>${t('back')}</button>`);
   };
-}
-
-/* ---------- pages légales (modèles à faire relire) ---------- */
-const LEGAL={
-fr:{
-cgv:{t:"Conditions générales de vente",b:c=>`
-<p>Les présentes conditions s'appliquent à toute commande passée sur le site Miss Glamour, édité par ${c.co}${c.ice} (${c.addr}). Contact : ${c.tel}.</p>
-<h4>1. Produits et prix</h4><p>Les chaussures sont présentées avec la plus grande exactitude possible. Les photos n'ont pas de valeur contractuelle pour les nuances de couleur. Les prix sont indiqués en dirhams (DH), toutes taxes comprises. La livraison au Maroc est gratuite.</p>
-<h4>2. Commande</h4><p>La commande est enregistrée lorsque vous validez le formulaire. Nous vous contactons par téléphone ou WhatsApp pour la confirmer avant l'expédition. Nous pouvons refuser une commande dont les informations sont incomplètes ou en cas de litige antérieur.</p>
-<h4>3. Paiement</h4><p>Le paiement se fait en espèces, à la livraison ou au retrait en boutique. Aucun paiement n'est demandé en ligne.</p>
-<h4>4. Livraison et retrait</h4><p>Délai indicatif : 24 à 72 heures selon la ville. Vous pouvez aussi retirer votre commande dans l'un de nos points de présence ouverts. Vérifiez votre colis à la réception.</p>
-<h4>5. Droit de rétractation, échange et retour</h4><p>Conformément à la loi n° 31-08 édictant des mesures de protection du consommateur, vous disposez de 7 jours à compter de la réception pour vous rétracter, sans avoir à vous justifier. Voir la rubrique « Échanges et retours ».</p>
-<h4>6. Données personnelles</h4><p>Voir la rubrique « Confidentialité ».</p>
-<h4>7. Litiges</h4><p>En cas de difficulté, contactez-nous d'abord pour trouver une solution amiable. À défaut, les tribunaux compétents du Maroc sont seuls compétents.</p>`},
-ret:{t:"Échanges et retours",b:c=>`
-<p>Votre pointure ne va pas, ou le modèle ne vous convient pas ? Vous disposez de <b>7 jours</b> après réception.</p>
-<h4>Comment faire</h4><p>1. Écrivez-nous sur WhatsApp (${c.tel}) avec votre numéro de commande (MG-…).<br>2. Nous organisons l'échange ou le retour, par coursier ou dans l'un de nos points de présence.</p>
-<h4>Conditions</h4><p>Les chaussures doivent être neuves, non portées à l'extérieur, dans leur boîte d'origine avec leurs étiquettes.</p>
-<h4>Échange</h4><p>L'échange de pointure ou de modèle est gratuit, selon le stock disponible.</p>
-<h4>Remboursement</h4><p>En cas de rétractation, nous vous remboursons le montant payé dans un délai maximum de 15 jours après réception du produit retourné (loi 31-08).</p>`},
-priv:{t:"Confidentialité",b:c=>`
-<p>Responsable : ${c.co}${c.ice}, ${c.addr}.</p>
-<h4>Données collectées</h4><p>Nom, téléphone, ville, quartier, adresse de livraison, contenu de la commande et, si vous vous inscrivez, votre e-mail.</p>
-<h4>Utilisation</h4><p>Ces données servent uniquement à traiter, livrer et suivre votre commande, et à vous envoyer nos offres si vous l'avez demandé. Elles ne sont ni vendues ni cédées.</p>
-<h4>Conservation</h4><p>Elles sont conservées le temps nécessaire à la relation commerciale et aux obligations légales.</p>
-<h4>Vos droits</h4><p>Conformément à la loi n° 09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel, vous pouvez accéder à vos données, les faire rectifier ou vous opposer à leur traitement en nous écrivant sur WhatsApp (${c.tel}).${c.cndp}</p>
-<h4>Mesure d'audience</h4><p>Le site peut utiliser des outils de mesure (Google Analytics, pixel Meta) pour connaître sa fréquentation. Vos favoris et votre panier sont gardés uniquement sur votre appareil.</p>`}},
-ar:{
-cgv:{t:"الشروط العامة للبيع",b:c=>`
-<p>تطبق هذه الشروط على كل طلب يتم عبر موقع Miss Glamour، الذي تنشره ${c.co}${c.ice} (${c.addr}). للتواصل: <span dir="ltr">${c.tel}</span>.</p>
-<h4>1. المنتجات والأسعار</h4><p>الأسعار بالدرهم وتشمل جميع الضرائب. الصور للتوضيح وقد تختلف درجة اللون قليلاً. التوصيل مجاني داخل المغرب.</p>
-<h4>2. الطلب</h4><p>يُسجَّل الطلب عند تأكيد الاستمارة، ونتصل بك هاتفياً أو عبر واتساب لتأكيده قبل الإرسال.</p>
-<h4>3. الدفع</h4><p>الدفع نقداً عند الاستلام أو عند السحب من المتجر. لا يوجد أي دفع عبر الإنترنت.</p>
-<h4>4. التوصيل والسحب</h4><p>المدة التقريبية من 24 إلى 72 ساعة حسب المدينة، ويمكن سحب الطلب من نقاط تواجدنا المفتوحة.</p>
-<h4>5. حق التراجع والاستبدال</h4><p>طبقاً للقانون رقم 31.08 المتعلق بحماية المستهلك، لديك 7 أيام من تاريخ الاستلام للتراجع دون تبرير. انظري قسم «الاستبدال والإرجاع».</p>
-<h4>6. المعطيات الشخصية</h4><p>انظري قسم «السرية».</p>
-<h4>7. النزاعات</h4><p>في حالة أي مشكل، تواصلي معنا أولاً لإيجاد حل ودي، وإلا فالمحاكم المغربية المختصة هي المؤهلة.</p>`},
-ret:{t:"الاستبدال والإرجاع",b:c=>`
-<p>المقاس لا يناسبك أو الموديل لم يعجبك؟ لديك <b>7 أيام</b> بعد الاستلام.</p>
-<h4>الطريقة</h4><p>1. راسلينا على واتساب (<span dir="ltr">${c.tel}</span>) مع رقم الطلب (MG-…).<br>2. نرتب الاستبدال أو الإرجاع عبر عامل التوصيل أو في إحدى نقاط تواجدنا.</p>
-<h4>الشروط</h4><p>يجب أن يكون الحذاء جديداً، غير ملبوس في الخارج، في علبته الأصلية مع ملصقاته.</p>
-<h4>الاستبدال</h4><p>استبدال المقاس أو الموديل مجاني حسب المخزون المتوفر.</p>
-<h4>الاسترجاع</h4><p>في حالة التراجع، نرجع لك المبلغ المدفوع في أجل أقصاه 15 يوماً بعد توصلنا بالمنتج (القانون 31.08).</p>`},
-priv:{t:"السرية",b:c=>`
-<p>المسؤول عن المعالجة: ${c.co}${c.ice}، ${c.addr}.</p>
-<h4>المعطيات المجمعة</h4><p>الاسم، الهاتف، المدينة، الحي، عنوان التوصيل، محتوى الطلب، وبريدك الإلكتروني إذا اشتركت.</p>
-<h4>الاستعمال</h4><p>تُستعمل فقط لمعالجة الطلب وتوصيله وتتبعه، ولإرسال عروضنا إذا طلبت ذلك. لا تُباع ولا تُعطى لأي جهة.</p>
-<h4>حقوقك</h4><p>طبقاً للقانون رقم 09.08، يمكنك الولوج إلى معطياتك وتصحيحها أو الاعتراض على معالجتها عبر مراسلتنا على واتساب (<span dir="ltr">${c.tel}</span>).${c.cndp}</p>
-<h4>قياس الزيارات</h4><p>قد يستعمل الموقع أدوات لقياس الزيارات (Google Analytics، بكسل Meta). المفضلة والسلة تُحفظ فقط على جهازك.</p>`}}};
-function openLegal(k){
-  const ar=lang==='ar',d=(LEGAL[lang]||LEGAL.fr)[k];
-  const st=openStores().find(s=>s.address);
-  const c={co:esc(CONFIG.company||'Miss Glamour'),ice:CONFIG.ice?(ar?'، المعرف الموحد ':', ICE ')+esc(CONFIG.ice):'',
-    addr:esc(CONFIG.address?[CONFIG.address,CONFIG.city].filter(Boolean).join(', '):st?st.address+', '+L(st.city):(ar?'المغرب':'Maroc')),
-    tel:esc(CONFIG.phone||'—'),cndp:CONFIG.cndp?(ar?' رقم التصريح لدى اللجنة الوطنية CNDP: ':' Déclaration CNDP n° ')+esc(CONFIG.cndp)+'.':''};
-  openModal(`<h3>${d.t}</h3><div class="legal-txt">${d.b(c)}</div><button class="btn ghost" data-close>${t('close')}</button>`);
-}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-legal]');if(a){e.preventDefault();openLegal(a.dataset.legal);return}
-  const o=e.target.closest('[data-open]');if(o){e.preventDefault();const id=+o.dataset.open;if(P.some(p=>p.id===id&&!p.hidden))openProduct(id);else setFilter(o.dataset.fallback||'all')}});
-
-/* ---------- points de présence ---------- */
-function renderStores(){
-  const el=document.getElementById('storesList');if(!el)return;
-  const list=(CONFIG.stores||[]).filter(s=>s&&L(s.city));
-  document.getElementById('boutiques').hidden=!list.length;
-  el.innerHTML=list.map(s=>`<div class="store ${s.status==='open'?'':'is-soon'}">
-     <div class="row-top"><b>${esc(L(s.city))}</b><span class="st">${t(s.status==='open'?'openNow':'soon')}</span></div>
-     ${s.address?`<p>${esc(s.address)}</p>`:''}${s.hours?`<p class="demo-note" dir="ltr" style="text-align:start">${esc(s.hours)}</p>`:''}
-     ${s.map?`<a href="${esc(s.map)}" target="_blank" rel="noopener">${t('mapLink')} ↗</a>`:''}</div>`).join('');
 }
 
 /* ---------- newsletter, WhatsApp, contact ---------- */
@@ -1171,33 +735,15 @@ const waBtn=document.getElementById('waBtn');
 function setupWa(){waBtn.hidden=!CONFIG.whatsapp;if(CONFIG.whatsapp){waBtn.hidden=false;waBtn.onclick=()=>openModal(`<h3>${t('waTitle')}</h3><p style="margin:0">${t('waText')}</p>${CONFIG.phone?`<p style="margin:0" dir="ltr"><b>${esc(CONFIG.phone)}</b></p>`:''}<a class="btn wa-btn" href="${waLink(t('waHello'))}" target="_blank" rel="noopener">${t('waOpen')}</a><button class="btn ghost" data-close>${t('close')}</button>`)}}
 function renderContact(){
   const li=[];
-  const st0=openStores().find(x=>x.address);
   if(CONFIG.address||CONFIG.city)li.push(`<li>${t('addr')} : ${esc([CONFIG.address,CONFIG.city].filter(Boolean).join(', '))}</li>`);
-  else if(st0)li.push(`<li>${t('addr')} : ${esc(st0.address+', '+L(st0.city))}${st0.map?` · <a href="${esc(st0.map)}" target="_blank" rel="noopener">${t('mapLink')} ↗</a>`:''}</li>`);
   if(CONFIG.phone)li.push(`<li>${t('tel')} : <span dir="ltr">${esc(CONFIG.phone)}</span></li>`);
   if(CONFIG.hours)li.push(`<li>${t('open')}, <span dir="ltr">${esc(CONFIG.hours)}</span></li>`);
   if(CONFIG.instagram)li.push(`<li><a href="https://instagram.com/${encodeURIComponent(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram @${esc(CONFIG.instagram)}</a></li>`);
-  const social=(v,base)=>/^https?:\/\//.test(v)?v:base+encodeURIComponent(String(v).replace(/^@/,''));
-  if(CONFIG.facebook)li.push(`<li><a href="${esc(social(CONFIG.facebook,'https://facebook.com/'))}" target="_blank" rel="noopener">Facebook</a></li>`);
-  if(CONFIG.tiktok)li.push(`<li><a href="${esc(social(CONFIG.tiktok,'https://www.tiktok.com/@'))}" target="_blank" rel="noopener">TikTok</a></li>`);
   document.getElementById('contactList').innerHTML=li.join('');
   const legal=['© '+new Date().getFullYear()+' Miss Glamour'];
   if(CONFIG.company)legal.push(t('company')+' : '+esc(CONFIG.company));
   if(CONFIG.ice)legal.push('ICE '+esc(CONFIG.ice));
   document.getElementById('legalLine').innerHTML=legal.join(' · ');
-}
-
-/* ---------- données pour Google (boutique et produits) ---------- */
-function seoData(){
-  const base=location.origin+location.pathname;
-  const ld={"@context":"https://schema.org","@graph":[
-    {"@type":"ShoeStore","name":"Miss Glamour","url":base,"image":base+"og-image.jpg","telephone":CONFIG.phone||undefined,"priceRange":"200-500 MAD",
-     "address":{"@type":"PostalAddress","addressCountry":"MA","addressLocality":(openStores()[0]&&openStores()[0].city.fr)||CONFIG.city||"Rabat","streetAddress":CONFIG.address||undefined},
-     "sameAs":CONFIG.instagram?["https://instagram.com/"+CONFIG.instagram]:undefined},
-    ...P.filter(p=>!p.hidden).map(p=>({"@type":"Product","name":p.n.fr,"url":base+"?p="+p.id,"image":SRC(p.img,900),"category":"Chaussures femme > "+p.sub,"brand":{"@type":"Brand","name":"Miss Glamour"},
-      "offers":{"@type":"Offer","price":p.p,"priceCurrency":"MAD","availability":allOut(p)?"https://schema.org/OutOfStock":"https://schema.org/InStock","url":base+"?p="+p.id}}))]};
-  let s=document.getElementById('ld');if(!s){s=document.createElement('script');s.type='application/ld+json';s.id='ld';document.head.appendChild(s)}
-  s.textContent=JSON.stringify(ld);
 }
 
 let tto;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(tto);tto=setTimeout(()=>el.classList.remove('on'),2200)}
@@ -1209,9 +755,7 @@ async function loadJSON(f){try{const r=await fetch(f+'?v='+Date.now(),{cache:'no
   const [prods,settings]=await Promise.all([loadJSON('products.json'),loadJSON('settings.json')]);
   if(settings&&typeof settings==='object')Object.assign(CONFIG,settings);
   if(Array.isArray(prods)&&prods.length){P=prods;cart=cart.filter(l=>P.some(p=>p.id===l.id));save()}
-  applyLang();setupWa();loadTracking();seoData();
-  const pid=+new URLSearchParams(location.search).get('p');
-  if(pid&&P.some(p=>p.id===pid&&!p.hidden))openProduct(pid);
+  applyLang();setupWa();
 })();
 })();
 </script>
